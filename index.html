@@ -1,66 +1,2825 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b0b0c">
-<title>Flowcontrol — Personal Task Manager</title>
+<meta name="theme-color" content="#f5f3ef">
+<title>Flowcontrol — Editorial Horizon & World Atlas</title>
 <style>
-:root{color-scheme:dark;--bg:#0b0b0c;--side:#111112;--panel:#18181a;--hover:#262326;--line:#333034;--text:#f5f3f4;--muted:#a8a2a6;--accent:#ff525b;--accent-ink:#190608;--green:#77d9b0;--amber:#f8c779;--red:#ff9a9f;--shadow:0 18px 55px #0003;--radius:17px}html[data-theme=light]{color-scheme:light;--bg:#f7f4f4;--side:#fff;--panel:#fff;--hover:#f9e9e9;--line:#e3d9da;--text:#211b1d;--muted:#6e6063;--accent:#b91c2c;--accent-ink:#fff;--green:#197451;--amber:#986015;--red:#b93745;--shadow:0 18px 55px #46202512}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px;line-height:1.5}button,input,select,textarea{font:inherit}button{cursor:pointer}button,input,select,textarea{color:var(--text)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button{border:0;background:none}button:disabled{opacity:.45;cursor:not-allowed}svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}.app{display:grid;grid-template-columns:246px minmax(0,1fr);min-height:100vh}.sidebar{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:23px;padding:28px 18px 18px;background:var(--side);border-right:1px solid var(--line);overflow:auto}.brand{display:flex;align-items:center;gap:11px;padding:0 10px}.logo{flex-shrink:0;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--accent);color:var(--accent-ink)}.logo svg{width:25px;height:25px}.brand strong{font-size:20px;letter-spacing:-.85px;line-height:1}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.3px;text-transform:uppercase;margin-top:3px}.nav-label{font-size:10px;font-weight:750;text-transform:uppercase;letter-spacing:1.6px;color:var(--muted);padding:0 12px;margin:0 0 8px}.nav{display:grid;gap:4px}.nav button{display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;text-align:left;color:var(--muted);border-radius:10px;font-weight:550;min-height:42px}.nav button:hover,.icon-btn:hover,.secondary:hover{background:var(--hover);color:var(--text)}.nav button.active{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}.nav button .count{margin-left:auto;font-size:11px;font-variant-numeric:tabular-nums}.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex-shrink:0;background:var(--cat,var(--accent))}.category-head{display:flex;align-items:center;justify-content:space-between}.category-head .nav-label{margin-bottom:0}.category-head button{margin-right:4px}.sidebar-footer{margin-top:auto;display:grid;gap:7px}.sidebar-footer button{display:flex;align-items:center;gap:9px;color:var(--muted);padding:10px;border-radius:10px;text-align:left}.sidebar-footer button:hover{background:var(--hover);color:var(--text)}.local-note{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--muted);padding:7px 10px}.local-note .dot{width:7px;height:7px;background:var(--green)}.main{padding:30px clamp(22px,4vw,62px) 60px;max-width:1400px;width:100%;margin:auto;align-self:start}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:38px}.crumb{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}.crumb span:last-child{color:var(--text)}.top-actions{display:flex;align-items:center;gap:9px}.icon-btn{width:36px;height:36px;border-radius:9px;display:inline-grid;place-items:center;color:var(--muted);flex-shrink:0}.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;border-radius:10px;font-weight:700;padding:10px 15px;white-space:nowrap}.primary{background:var(--accent);color:var(--accent-ink)}.primary:hover{filter:brightness(1.08)}.secondary{border:1px solid var(--line);color:var(--muted)}.eyebrow{font-size:11px;letter-spacing:1.9px;font-weight:700;text-transform:uppercase;color:var(--accent);margin:0 0 8px}.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:23px}.hero h1{font-size:clamp(31px,4vw,47px);letter-spacing:-1.8px;line-height:1.08;margin:0 0 10px}.hero p:last-child{color:var(--muted);margin:0}.date{font-size:12px;color:var(--muted);white-space:nowrap;padding-bottom:4px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:24px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:17px 19px;min-height:108px}.stat-head{display:flex;align-items:center;justify-content:space-between;color:var(--muted);gap:6px;font-size:12px}.stat-head svg{width:17px;height:17px}.stat-num{display:block;font-size:30px;font-weight:750;letter-spacing:-1px;line-height:1.3;margin-top:8px}.stat small{color:var(--muted);font-size:11px}.progress-panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:17px 20px;display:flex;align-items:center;gap:19px;margin-bottom:34px}.ring{width:56px;height:56px;flex-shrink:0;display:grid;place-items:center;border-radius:50%;background:conic-gradient(var(--accent) var(--progress,0%),var(--line) 0)}.ring-inner{background:var(--panel);border-radius:50%;width:45px;height:45px;display:grid;place-items:center;font-size:12px;font-weight:750;font-variant-numeric:tabular-nums}.progress-copy{flex:1}.progress-copy strong{display:block;font-size:14px;margin-bottom:4px}.progress-copy p{margin:0;color:var(--muted);font-size:12px}.progress-track{height:5px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:11px}.progress-fill{background:var(--accent);width:0;height:100%;border-radius:9px;transition:width .25s}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.section-head h2{margin:0;font-size:21px;letter-spacing:-.5px}.section-head h2 small{font-size:12px;color:var(--muted);font-weight:500;margin-left:9px}.filters{display:flex;gap:9px;margin-bottom:13px;flex-wrap:wrap}.search{position:relative;flex:1;min-width:150px}.search svg{position:absolute;left:11px;top:11px;color:var(--muted);width:17px;height:17px}.search input{padding-left:35px;width:100%}input,select,textarea{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 11px;min-height:40px;outline:none}input::placeholder,textarea::placeholder{color:var(--muted)}select{max-width:100%;cursor:pointer}.tasks{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);overflow:hidden}.task{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:13px;align-items:start;padding:17px 18px;border-bottom:1px solid var(--line)}.task:last-child{border-bottom:0}.task:hover{background:color-mix(in srgb,var(--hover) 55%,var(--panel))}.check{appearance:none;display:grid;place-items:center;width:20px;height:20px;border:1.5px solid var(--muted);border-radius:6px;padding:0;margin:3px 0 0;min-height:0;cursor:pointer;background:transparent}.check:checked{border-color:var(--accent);background:var(--accent)}.check:checked:after{content:"";width:9px;height:5px;border-left:2px solid var(--accent-ink);border-bottom:2px solid var(--accent-ink);transform:rotate(-45deg) translateY(-1px)}.task-title{font-size:14px;font-weight:650;overflow-wrap:anywhere;margin:0 0 5px}.task.done .task-title{text-decoration:line-through;color:var(--muted)}.task-notes{color:var(--muted);font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 7px}.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:11px}.meta-item{display:inline-flex;align-items:center;gap:5px}.meta-item svg{width:13px;height:13px}.priority{border:1px solid currentColor;border-radius:6px;padding:1px 6px;font-weight:650;font-size:10px}.high,.overdue{color:var(--red)}.medium{color:var(--amber)}.low{color:var(--green)}.task-actions{display:flex;gap:2px}.task-actions .icon-btn{width:30px;height:30px}.task-actions svg{width:16px;height:16px}.task-actions .delete:hover{color:var(--red)}.empty{display:grid;justify-items:center;text-align:center;padding:50px 20px;color:var(--muted)}.empty-icon{display:grid;place-items:center;width:58px;height:58px;background:var(--hover);border-radius:18px;color:var(--accent);margin-bottom:12px}.empty-icon svg{width:27px;height:27px}.empty h3{margin:0 0 5px;color:var(--text);font-size:16px}.empty p{margin:0 0 18px;font-size:12px}.empty-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.bottom-note{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px;color:var(--muted);font-size:11px}.text-button{color:var(--muted);padding:4px 0;font-size:11px}.text-button:hover{color:var(--red)}dialog{width:min(460px,calc(100% - 24px));background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:19px;padding:23px;box-shadow:var(--shadow);max-height:90vh;overflow:auto}dialog::backdrop{background:#090506b8;backdrop-filter:blur(4px)}.dialog-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.dialog-head h2{margin:0;font-size:21px;letter-spacing:-.5px}.form-grid{display:grid;gap:15px}.field{display:grid;gap:6px;min-width:0}.field label{font-size:12px;color:var(--muted);font-weight:650}.field input,.field textarea,.field select{width:100%}.two{display:grid;grid-template-columns:1fr 1fr;gap:11px}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:23px}textarea{resize:vertical;min-height:80px}.toast{position:fixed;bottom:24px;right:24px;max-width:calc(100% - 48px);background:var(--panel);border:1px solid var(--line);padding:13px 17px;border-radius:11px;box-shadow:var(--shadow);z-index:20;color:var(--text);font-size:13px}.mobile-menu{display:none}.overlay{display:none}.kbd{font-size:10px;border:1px solid currentColor;padding:0 4px;border-radius:4px;opacity:.65}.danger{background:var(--red);color:var(--bg)}.manage-list{display:grid;gap:8px;margin-bottom:15px}.manage-row{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--line);border-radius:9px}.manage-row span:nth-child(2){flex:1;overflow-wrap:anywhere}.manage-row button{color:var(--muted)}.manage-row button:hover{color:var(--red)}[hidden]{display:none!important}@media(max-width:850px){.app{grid-template-columns:210px minmax(0,1fr)}.main{padding:24px 22px 45px}.sidebar{padding:23px 12px}.date{display:none}.stat{padding:14px 12px}.topbar{margin-bottom:28px}}@media(max-width:650px){.app{display:block}.sidebar{position:fixed;left:0;top:0;bottom:0;width:245px;z-index:10;transform:translateX(-100%);transition:transform .2s}.sidebar.open{transform:translateX(0)}.overlay.open{display:block;position:fixed;inset:0;background:#0008;z-index:9}.mobile-menu{display:inline-grid}.main{padding:16px 15px 35px}.crumb{font-size:12px}.topbar{margin-bottom:24px}.top-actions{gap:4px}.top-actions .primary{padding:9px 11px}.kbd{display:none}.hero h1{font-size:34px}.stats{gap:7px}.stat{padding:12px 10px;min-height:93px}.stat-head{font-size:11px}.stat-head svg{display:none}.stat-num{font-size:25px}.stat small{font-size:10px}.progress-panel{padding:14px;gap:12px;margin-bottom:25px}.task{padding:14px 10px;gap:9px}.task-actions{gap:0}.task-actions .icon-btn{width:28px}.filters select{flex:1;min-width:120px}.filters .search{flex-basis:100%}.section-head h2{font-size:19px}.section-head .secondary{min-height:34px;padding:6px 9px;font-size:12px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{
+  color-scheme:light;
+  --bg:#f5f3ef;
+  --surface:#ffffff;
+  --surface-2:#edeae4;
+  --surface-3:#e4e0d8;
+  --border:#dcd7cd;
+  --border-strong:#c4beb2;
+  --ink:#191816;
+  --ink-muted:#68645e;
+  --accent:#d94e34;
+  --accent-soft:rgba(217,78,52,.11);
+  --accent-ink:#ffffff;
+  --teal:#0f766e;
+  --teal-soft:rgba(15,118,110,.11);
+  --indigo:#4338ca;
+  --indigo-soft:rgba(67,56,202,.11);
+  --amber:#b45309;
+  --amber-soft:rgba(180,83,9,.11);
+  --emerald:#15803d;
+  --emerald-soft:rgba(21,128,61,.11);
+  --crimson:#be123c;
+  --crimson-soft:rgba(190,18,60,.11);
+  --ocean:#e7ecee;
+  --land:#d4d0c5;
+  --land-stroke:#bab4a6;
+  --shadow-sm:0 2px 8px rgba(25,24,22,.04);
+  --shadow-md:0 12px 32px rgba(25,24,22,.07);
+  --shadow-lg:0 24px 60px rgba(25,24,22,.14);
+  --radius-xl:22px;
+  --radius-lg:16px;
+  --radius-md:11px;
+  --radius-sm:8px;
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#121316;
+  --surface:#1a1c20;
+  --surface-2:#22252b;
+  --surface-3:#2b2f37;
+  --border:#2e323b;
+  --border-strong:#434956;
+  --ink:#f2f1ed;
+  --ink-muted:#9ca0aa;
+  --accent:#ff6549;
+  --accent-soft:rgba(255,101,73,.14);
+  --accent-ink:#121316;
+  --teal:#2dd4bf;
+  --teal-soft:rgba(45,212,191,.13);
+  --indigo:#818cf8;
+  --indigo-soft:rgba(129,140,248,.14);
+  --amber:#fbbf24;
+  --amber-soft:rgba(251,191,36,.13);
+  --emerald:#4ade80;
+  --emerald-soft:rgba(74,222,128,.13);
+  --crimson:#fb7185;
+  --crimson-soft:rgba(251,113,133,.14);
+  --ocean:#14181f;
+  --land:#272c36;
+  --land-stroke:#383f4d;
+  --shadow-sm:0 2px 10px rgba(0,0,0,.22);
+  --shadow-md:0 14px 36px rgba(0,0,0,.35);
+  --shadow-lg:0 26px 64px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  font-size:14px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  transition:background .2s ease,color .2s ease;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:2px;
+}
+svg{
+  width:17px;
+  height:17px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.85;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  flex-shrink:0;
+}
+.shell{
+  max-width:1580px;
+  margin:0 auto;
+  padding:18px clamp(16px,3vw,36px) 64px;
+}
+.command-dock{
+  position:sticky;
+  top:14px;
+  z-index:30;
+  background:color-mix(in srgb,var(--surface) 88%,transparent);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--border);
+  border-radius:var(--radius-xl);
+  padding:10px 14px;
+  box-shadow:var(--shadow-md);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:24px;
+}
+.brand-cluster{
+  display:flex;
+  align-items:center;
+  gap:11px;
+}
+.brand-mark{
+  width:36px;
+  height:36px;
+  border-radius:11px;
+  background:var(--ink);
+  color:var(--bg);
+  display:grid;
+  place-items:center;
+}
+.brand-text strong{
+  display:block;
+  font-size:16px;
+  font-weight:800;
+  letter-spacing:-.5px;
+  line-height:1.1;
+}
+.brand-text span{
+  display:block;
+  font-size:10px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:1.3px;
+  color:var(--ink-muted);
+}
+.view-switcher{
+  display:inline-flex;
+  align-items:center;
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  border-radius:999px;
+  padding:4px;
+  gap:4px;
+}
+.switch-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:7px 14px;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:650;
+  color:var(--ink-muted);
+  transition:all .16s ease;
+}
+.switch-pill:hover{color:var(--ink)}
+.switch-pill.active{
+  background:var(--surface);
+  color:var(--ink);
+  box-shadow:var(--shadow-sm);
+}
+.switch-pill .pill-num{
+  font-size:11px;
+  padding:1px 6px;
+  border-radius:999px;
+  background:var(--surface-2);
+  color:var(--ink-muted);
+  font-variant-numeric:tabular-nums;
+}
+.switch-pill.active .pill-num{
+  background:var(--accent-soft);
+  color:var(--accent);
+}
+.dock-right{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex:1;
+  justify-content:flex-end;
+  min-width:240px;
+}
+.global-search{
+  position:relative;
+  flex:1;
+  max-width:290px;
+}
+.global-search svg{
+  position:absolute;
+  left:11px;
+  top:50%;
+  transform:translateY(-50%);
+  width:15px;
+  height:15px;
+  color:var(--ink-muted);
+}
+.global-search input{
+  width:100%;
+  height:36px;
+  padding:0 32px 0 33px;
+  border-radius:999px;
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  font-size:13px;
+  outline:none;
+}
+.global-search input:focus{
+  background:var(--surface);
+  border-color:var(--accent);
+}
+.kbd-hint{
+  position:absolute;
+  right:10px;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:10px;
+  font-weight:700;
+  color:var(--ink-muted);
+  border:1px solid var(--border-strong);
+  border-radius:4px;
+  padding:0 5px;
+  pointer-events:none;
+}
+.icon-circle{
+  width:36px;
+  height:36px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  color:var(--ink-muted);
+  display:inline-grid;
+  place-items:center;
+  transition:all .15s;
+}
+.icon-circle:hover{
+  color:var(--ink);
+  border-color:var(--border-strong);
+  background:var(--surface-2);
+}
+.btn-accent{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  height:36px;
+  padding:0 15px;
+  border-radius:999px;
+  background:var(--accent);
+  color:var(--accent-ink);
+  font-size:13px;
+  font-weight:700;
+  white-space:nowrap;
+  transition:filter .15s,transform .1s;
+}
+.btn-accent:hover{filter:brightness(1.07)}
+.btn-accent:active{transform:scale(.98)}
+.btn-soft{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  height:34px;
+  padding:0 12px;
+  border-radius:999px;
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  color:var(--ink);
+  font-size:12px;
+  font-weight:650;
+  white-space:nowrap;
+}
+.btn-soft:hover{background:var(--surface-3)}
+.bento-header{
+  display:grid;
+  grid-template-columns:1.35fr 1.15fr 1fr;
+  gap:16px;
+  margin-bottom:24px;
+}
+.bento-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius-xl);
+  padding:20px 22px;
+  box-shadow:var(--shadow-sm);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:14px;
+}
+.editorial-greeting{
+  background:linear-gradient(145deg,var(--surface),var(--surface-2));
+}
+.eyebrow-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.eyebrow-tag{
+  font-size:11px;
+  font-weight:750;
+  text-transform:uppercase;
+  letter-spacing:1.4px;
+  color:var(--accent);
+}
+.date-stamp{
+  font-size:12px;
+  color:var(--ink-muted);
+  font-variant-numeric:tabular-nums;
+}
+.editorial-greeting h1{
+  margin:6px 0 6px;
+  font-size:clamp(24px,2.5vw,32px);
+  font-weight:800;
+  letter-spacing:-1.1px;
+  line-height:1.12;
+}
+.editorial-greeting p{
+  margin:0;
+  color:var(--ink-muted);
+  font-size:13px;
+}
+.stat-strip{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  padding-top:8px;
+  border-top:1px solid var(--border);
+}
+.mini-metric strong{
+  display:block;
+  font-size:19px;
+  font-weight:800;
+  letter-spacing:-.6px;
+  font-variant-numeric:tabular-nums;
+}
+.mini-metric span{
+  font-size:11px;
+  color:var(--ink-muted);
+}
+.capture-box form{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.capture-input-group{
+  display:flex;
+  gap:8px;
+}
+.capture-input-group input{
+  flex:1;
+  height:40px;
+  padding:0 14px;
+  border-radius:var(--radius-md);
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  font-size:13.5px;
+  outline:none;
+}
+.capture-input-group input:focus{
+  background:var(--surface);
+  border-color:var(--accent);
+}
+.capture-controls{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.stage-selector{
+  display:flex;
+  gap:5px;
+  flex-wrap:wrap;
+}
+.chip-btn{
+  font-size:11.5px;
+  font-weight:650;
+  padding:4px 10px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:var(--surface-2);
+  color:var(--ink-muted);
+  transition:all .14s;
+}
+.chip-btn:hover{color:var(--ink)}
+.chip-btn.active{
+  background:var(--ink);
+  color:var(--bg);
+  border-color:var(--ink);
+}
+.pomodoro-card{
+  position:relative;
+  overflow:hidden;
+}
+.pomo-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.pomo-modes{
+  display:inline-flex;
+  background:var(--surface-2);
+  border-radius:999px;
+  padding:3px;
+  gap:2px;
+}
+.pomo-mode{
+  font-size:11px;
+  font-weight:700;
+  padding:3px 10px;
+  border-radius:999px;
+  color:var(--ink-muted);
+}
+.pomo-mode.active{
+  background:var(--surface);
+  color:var(--ink);
+  box-shadow:var(--shadow-sm);
+}
+.pomo-main{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.pomo-time{
+  font-size:38px;
+  font-weight:800;
+  letter-spacing:-1.5px;
+  line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+.pomo-sub{
+  font-size:11.5px;
+  color:var(--ink-muted);
+  margin-top:4px;
+}
+.pomo-btns{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.pomo-progress{
+  height:4px;
+  background:var(--surface-2);
+  border-radius:99px;
+  overflow:hidden;
+}
+.pomo-bar{
+  height:100%;
+  width:100%;
+  background:var(--teal);
+  transition:width .4s linear;
+}
+.toolbar-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:16px;
+}
+.tag-filter-bar{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.tag-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:5px 12px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:650;
+  background:var(--surface);
+  border:1px solid var(--border);
+  color:var(--ink-muted);
+  transition:all .15s;
+}
+.tag-pill:hover{color:var(--ink);border-color:var(--border-strong)}
+.tag-pill.active{
+  background:var(--ink);
+  color:var(--bg);
+  border-color:var(--ink);
+}
+.tag-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--c,var(--accent));
+}
+.utility-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.board-grid{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(240px,1fr));
+  gap:14px;
+  align-items:start;
+  overflow-x:auto;
+  padding-bottom:8px;
+}
+.horizon-col{
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  border-radius:var(--radius-xl);
+  padding:14px;
+  min-height:460px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  transition:border-color .15s,background .15s;
+}
+.horizon-col.drag-over{
+  border-color:var(--accent);
+  background:var(--accent-soft);
+}
+.col-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:4px 6px;
+}
+.col-title-wrap{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.col-indicator{
+  width:10px;
+  height:10px;
+  border-radius:3px;
+}
+.col-head h2{
+  margin:0;
+  font-size:13.5px;
+  font-weight:800;
+  letter-spacing:-.2px;
+}
+.col-count{
+  font-size:11px;
+  font-weight:750;
+  padding:2px 8px;
+  border-radius:999px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  color:var(--ink-muted);
+  font-variant-numeric:tabular-nums;
+}
+.col-cards{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  flex:1;
+}
+.task-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  padding:13px 14px;
+  box-shadow:var(--shadow-sm);
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  cursor:grab;
+  transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease;
+}
+.task-card:hover{
+  transform:translateY(-2px);
+  box-shadow:var(--shadow-md);
+  border-color:var(--border-strong);
+}
+.task-card:active{cursor:grabbing}
+.task-card.is-done{opacity:.72}
+.task-card.is-overdue{border-left:3px solid var(--crimson)}
+.task-card-top{
+  display:flex;
+  align-items:flex-start;
+  gap:9px;
+}
+.custom-check{
+  appearance:none;
+  width:18px;
+  height:18px;
+  border-radius:6px;
+  border:1.8px solid var(--border-strong);
+  margin:2px 0 0;
+  padding:0;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  flex-shrink:0;
+  background:transparent;
+}
+.custom-check:checked{
+  background:var(--emerald);
+  border-color:var(--emerald);
+}
+.custom-check:checked::after{
+  content:"";
+  width:8px;
+  height:4.5px;
+  border-left:2px solid #fff;
+  border-bottom:2px solid #fff;
+  transform:rotate(-45deg) translateY(-1px);
+}
+.task-card-title{
+  flex:1;
+  margin:0;
+  font-size:13.5px;
+  font-weight:700;
+  line-height:1.35;
+  overflow-wrap:anywhere;
+}
+.task-card.is-done .task-card-title{
+  text-decoration:line-through;
+  color:var(--ink-muted);
+}
+.card-menu-btns{
+  display:flex;
+  gap:2px;
+  opacity:.65;
+}
+.task-card:hover .card-menu-btns{opacity:1}
+.mini-icon-btn{
+  width:25px;
+  height:25px;
+  border-radius:7px;
+  display:grid;
+  place-items:center;
+  color:var(--ink-muted);
+}
+.mini-icon-btn:hover{
+  background:var(--surface-2);
+  color:var(--ink);
+}
+.mini-icon-btn.danger:hover{color:var(--accent)}
+.mini-icon-btn svg{width:14px;height:14px}
+.task-card-notes{
+  margin:0;
+  font-size:12px;
+  color:var(--ink-muted);
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.subtask-drawer{
+  background:var(--surface-2);
+  border-radius:var(--radius-sm);
+  padding:8px 10px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.sub-prog-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:10.5px;
+  font-weight:700;
+  color:var(--ink-muted);
+}
+.sub-track{
+  height:3px;
+  background:var(--border);
+  border-radius:99px;
+  overflow:hidden;
+}
+.sub-fill{
+  height:100%;
+  background:var(--emerald);
+  transition:width .2s;
+}
+.sub-item{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  font-size:11.5px;
+  cursor:pointer;
+}
+.sub-item input{
+  width:14px;
+  height:14px;
+  margin:0;
+  accent-color:var(--emerald);
+}
+.sub-item.checked span{
+  text-decoration:line-through;
+  color:var(--ink-muted);
+}
+.card-badges{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  flex-wrap:wrap;
+}
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:2px 7px;
+  border-radius:6px;
+  font-size:10px;
+  font-weight:700;
+}
+.badge svg{width:11px;height:11px}
+.prio-high{background:var(--accent-soft);color:var(--accent)}
+.prio-medium{background:var(--amber-soft);color:var(--amber)}
+.prio-low{background:var(--teal-soft);color:var(--teal)}
+.badge-cat{background:var(--surface-2);color:var(--ink);border:1px solid var(--border)}
+.badge-date{background:var(--surface-2);color:var(--ink-muted)}
+.badge-date.overdue{background:var(--crimson-soft);color:var(--crimson)}
+.stage-mover{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding-top:7px;
+  border-top:1px dashed var(--border);
+  font-size:10.5px;
+  color:var(--ink-muted);
+  gap:4px;
+}
+.move-pills{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end}
+.move-pill{
+  padding:2px 6px;
+  border-radius:5px;
+  background:var(--surface-2);
+  color:var(--ink-muted);
+  font-size:9.5px;
+  font-weight:700;
+}
+.move-pill:hover{
+  background:var(--ink);
+  color:var(--bg);
+}
+.col-empty{
+  border:1px dashed var(--border-strong);
+  border-radius:var(--radius-lg);
+  padding:28px 14px;
+  text-align:center;
+  color:var(--ink-muted);
+  font-size:12px;
+}
+.world-map-panel{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius-xl);
+  padding:18px 20px;
+  box-shadow:var(--shadow-sm);
+  margin-bottom:20px;
+}
+.map-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.map-title-block h2{
+  margin:0;
+  font-size:16px;
+  font-weight:800;
+  letter-spacing:-.3px;
+}
+.map-title-block p{
+  margin:2px 0 0;
+  font-size:12px;
+  color:var(--ink-muted);
+}
+.map-legend{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+  font-size:12px;
+  font-weight:650;
+}
+.legend-item{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.legend-dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+}
+.map-stage{
+  position:relative;
+  width:100%;
+  background:var(--ocean);
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  overflow:hidden;
+  aspect-ratio:2.15 / 1;
+  min-height:260px;
+  max-height:480px;
+  cursor:crosshair;
+}
+.map-stage svg.world-svg{
+  width:100%;
+  height:100%;
+  display:block;
+}
+.land-mass{
+  fill:var(--land);
+  stroke:var(--land-stroke);
+  stroke-width:0.8;
+  transition:fill .2s ease;
+}
+.graticule{
+  stroke:var(--border);
+  stroke-width:0.5;
+  stroke-dasharray:3 3;
+  opacity:.65;
+}
+.equator{
+  stroke:var(--border-strong);
+  stroke-width:0.8;
+  stroke-dasharray:5 4;
+  opacity:.85;
+}
+.map-pin-group{
+  cursor:pointer;
+  transition:transform .16s ease;
+}
+.map-pin-group:hover .pin-core{
+  r:7.5;
+}
+.map-pin-group.selected .pin-pulse{
+  animation:pinPulse 1.8s infinite;
+}
+@keyframes pinPulse{
+  0%{r:7;opacity:.85}
+  100%{r:20;opacity:0}
+}
+.map-inspector{
+  position:absolute;
+  left:14px;
+  bottom:14px;
+  background:color-mix(in srgb,var(--surface) 94%,transparent);
+  backdrop-filter:blur(12px);
+  border:1px solid var(--border-strong);
+  border-radius:var(--radius-md);
+  padding:10px 14px;
+  box-shadow:var(--shadow-md);
+  display:flex;
+  align-items:center;
+  gap:12px;
+  max-width:calc(100% - 28px);
+  z-index:5;
+}
+.map-inspector-info strong{
+  display:block;
+  font-size:13px;
+  font-weight:800;
+}
+.map-inspector-info span{
+  display:block;
+  font-size:11.5px;
+  color:var(--ink-muted);
+}
+.atlas-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(310px,1fr));
+  gap:16px;
+}
+.atlas-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius-xl);
+  overflow:hidden;
+  box-shadow:var(--shadow-sm);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;
+}
+.atlas-card:hover{
+  transform:translateY(-3px);
+  box-shadow:var(--shadow-md);
+}
+.atlas-card.highlighted{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px var(--accent-soft),var(--shadow-md);
+}
+.atlas-banner{
+  padding:16px 18px 14px;
+  background:linear-gradient(135deg,var(--surface-2),var(--surface));
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+}
+.atlas-region{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:11px;
+  font-weight:750;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  color:var(--teal);
+  margin-bottom:4px;
+}
+.atlas-banner h3{
+  margin:0;
+  font-size:18px;
+  font-weight:800;
+  letter-spacing:-.4px;
+}
+.atlas-coords{
+  font-size:11px;
+  color:var(--ink-muted);
+  font-variant-numeric:tabular-nums;
+  margin-top:3px;
+}
+.atlas-body{
+  padding:16px 18px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  flex:1;
+}
+.atlas-meta-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+.meta-tile{
+  background:var(--surface-2);
+  border-radius:var(--radius-sm);
+  padding:8px 10px;
+}
+.meta-tile span{
+  display:block;
+  font-size:10px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.8px;
+  color:var(--ink-muted);
+}
+.meta-tile strong{
+  display:block;
+  font-size:12.5px;
+  font-weight:700;
+  margin-top:2px;
+}
+.atlas-notes{
+  margin:0;
+  font-size:13px;
+  color:var(--ink-muted);
+  white-space:pre-wrap;
+}
+.atlas-foot{
+  padding:12px 18px;
+  background:var(--surface-2);
+  border-top:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.status-cycle{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:5px 12px;
+  border-radius:999px;
+  font-size:11.5px;
+  font-weight:750;
+  transition:all .15s;
+}
+.status-wishlist{background:var(--indigo-soft);color:var(--indigo)}
+.status-planning{background:var(--amber-soft);color:var(--amber)}
+.status-visited{background:var(--emerald-soft);color:var(--emerald)}
+dialog{
+  width:min(520px,calc(100% - 24px));
+  background:var(--surface);
+  color:var(--ink);
+  border:1px solid var(--border-strong);
+  border-radius:var(--radius-xl);
+  padding:24px;
+  box-shadow:var(--shadow-lg);
+  max-height:90vh;
+  overflow-y:auto;
+}
+dialog::backdrop{
+  background:rgba(15,16,20,.65);
+  backdrop-filter:blur(6px);
+}
+.dialog-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:18px;
+}
+.dialog-top h2{
+  margin:0;
+  font-size:19px;
+  font-weight:800;
+  letter-spacing:-.4px;
+}
+.form-grid{display:grid;gap:14px}
+.field{display:grid;gap:6px}
+.field label{
+  font-size:12px;
+  font-weight:700;
+  color:var(--ink-muted);
+}
+.field input,.field select,.field textarea{
+  width:100%;
+  padding:9px 12px;
+  border-radius:var(--radius-md);
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  font-size:13.5px;
+  outline:none;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  background:var(--surface);
+  border-color:var(--accent);
+}
+.field textarea{resize:vertical;min-height:76px}
+.two-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.geo-row{
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+.dialog-actions{
+  display:flex;
+  justify-content:flex-end;
+  gap:8px;
+  margin-top:20px;
+}
+.cat-list-modal{display:grid;gap:8px;margin-bottom:16px}
+.cat-row-modal{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:9px 12px;
+  background:var(--surface-2);
+  border-radius:var(--radius-md);
+  border:1px solid var(--border);
+}
+.cat-row-modal span{flex:1;font-weight:650}
+.swatch-row{display:flex;gap:8px;flex-wrap:wrap}
+.swatch{
+  width:24px;
+  height:24px;
+  border-radius:999px;
+  border:2px solid transparent;
+}
+.swatch.active{
+  border-color:var(--ink);
+  transform:scale(1.12);
+}
+.toast{
+  position:fixed;
+  bottom:22px;
+  right:22px;
+  z-index:60;
+  background:var(--ink);
+  color:var(--bg);
+  padding:11px 16px;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:650;
+  box-shadow:var(--shadow-lg);
+}
+[hidden]{display:none!important}
+@media(max-width:1360px){
+  .board-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:1100px){
+  .board-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bento-header{grid-template-columns:1fr 1fr}
+  .pomodoro-card{grid-column:span 2}
+}
+@media(max-width:720px){
+  .bento-header{grid-template-columns:1fr}
+  .pomodoro-card{grid-column:span 1}
+  .board-grid{grid-template-columns:1fr}
+  .two-cols{grid-template-columns:1fr}
+  .stat-strip{grid-template-columns:repeat(2,1fr)}
+  .dock-right{min-width:100%;justify-content:space-between}
+  .global-search{max-width:none}
+  .kbd-hint{display:none}
+}
 </style>
 </head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-flowcontrol" viewBox="0 0 24 24"><path d="M3 7h12l-3-3m3 3-3 3M21 17H9l3-3m-3 3 3 3M5 12h14"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="m14 5 5 5M4 20l4-1 12-12a2 2 0 0 0-3-3L5 16l-1 4Z"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6m4-6v6"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 17v4h16v-4"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4c5-4 9 4 14 0v11c-5 4-9-4-14 0"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="m7 8 1 1 2-2m2 2h5m-10 5 1 1 2-2m2 2h5"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol></svg>
-<div class="app"><aside class="sidebar" id="sidebar" aria-label="Task navigation"><div class="brand"><div class="logo"><svg><use href="#i-flowcontrol"/></svg></div><div><strong>Flowcontrol</strong><small>Personal workspace</small></div></div><div><p class="nav-label">Workspace</p><nav class="nav" id="views"><button data-view="all" class="active"><svg><use href="#i-grid"/></svg> All tasks <span class="count" id="count-all">0</span></button><button data-view="today"><svg><use href="#i-calendar"/></svg> Today <span class="count" id="count-today">0</span></button><button data-view="upcoming"><svg><use href="#i-clock"/></svg> Upcoming <span class="count" id="count-upcoming">0</span></button><button data-view="overdue"><svg><use href="#i-flag"/></svg> Overdue <span class="count" id="count-overdue">0</span></button><button data-view="completed"><svg><use href="#i-check"/></svg> Completed <span class="count" id="count-completed">0</span></button></nav></div><div><div class="category-head"><p class="nav-label">My categories</p><button class="icon-btn" id="manage-cats" title="Manage categories" aria-label="Manage categories"><svg><use href="#i-plus"/></svg></button></div><nav class="nav" id="categories"></nav></div><div class="sidebar-footer"><button id="export"><svg><use href="#i-download"/></svg> Export backup</button><button id="import"><svg><use href="#i-upload"/></svg> Import backup</button><input type="file" id="import-file" accept="application/json,.json" hidden><div class="local-note"><span class="dot"></span><span id="save-status">Saved on this device</span></div></div></aside><div class="overlay" id="overlay"></div><main class="main"><header class="topbar"><div class="crumb"><button class="icon-btn mobile-menu" id="mobile-menu" aria-label="Open menu" aria-expanded="false"><svg><use href="#i-menu"/></svg></button><span>Workspace</span><svg style="width:13px;height:13px"><use href="#i-chevron"/></svg><span id="crumb-view">All tasks</span></div><div class="top-actions"><button id="theme" class="icon-btn" aria-label="Switch theme" title="Switch theme"><svg><use href="#i-sun"/></svg></button><button class="primary" id="new-task"><svg><use href="#i-plus"/></svg> New task <span class="kbd">N</span></button></div></header><section class="hero"><div><p class="eyebrow">Your day, in focus</p><h1>Make things happen.</h1><p>One small task at a time. Keep your day in orbit.</p></div><div class="date" id="date-label"></div></section><section class="stats" aria-label="Task statistics"><div class="stat"><div class="stat-head">Total tasks <svg><use href="#i-list"/></svg></div><span class="stat-num" id="total">0</span><small>In your workspace</small></div><div class="stat"><div class="stat-head">In progress <svg><use href="#i-clock"/></svg></div><span class="stat-num" id="pending">0</span><small>Still to do</small></div><div class="stat"><div class="stat-head">Completed <svg><use href="#i-check"/></svg></div><span class="stat-num" id="done" style="color:var(--green)">0</span><small>Tasks finished</small></div></section><section class="progress-panel" aria-label="Overall completion"><div class="ring" id="ring"><div class="ring-inner" id="percent">0%</div></div><div class="progress-copy"><strong>Overall progress</strong><p id="progress-text">Add a task to get started.</p><div class="progress-track" role="progressbar" aria-label="Task completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track"><div class="progress-fill" id="progress-fill"></div></div></div></section><section><div class="section-head"><h2><span id="view-title">All tasks</span><small id="result-count">0 tasks</small></h2><button class="secondary" id="quick-add"><svg style="width:16px;height:16px"><use href="#i-plus"/></svg> Add task</button></div><div class="filters"><div class="search"><svg><use href="#i-search"/></svg><input id="search" type="search" placeholder="Search tasks..." aria-label="Search tasks"></div><select id="status-filter" aria-label="Filter status"><option value="all">All statuses</option><option value="pending">Active</option><option value="done">Completed</option></select><select id="sort" aria-label="Sort tasks"><option value="smart">Smart order</option><option value="date">Due date</option><option value="priority">Priority</option><option value="newest">Newest first</option><option value="alpha">A–Z</option></select></div><div class="tasks" id="tasks"></div><div class="bottom-note"><span id="footer-text">You're in control of your day.</span><button class="text-button" id="clear-completed" hidden>Clear completed</button></div></section></main></div>
-<dialog id="task-dialog"><div class="dialog-head"><h2 id="dialog-title">New task</h2><button class="icon-btn" data-close="task-dialog" aria-label="Close"><svg><use href="#i-x"/></svg></button></div><form id="task-form"><div class="form-grid"><div class="field"><label for="task-name">Task title *</label><input id="task-name" required maxlength="150" placeholder="What do you need to do?" autocomplete="off"></div><div class="field"><label for="task-notes">Notes</label><textarea id="task-notes" maxlength="2000" placeholder="Add details or a reminder..."></textarea></div><div class="two"><div class="field"><label for="task-date">Due date</label><input type="date" id="task-date"></div><div class="field"><label for="task-priority">Priority</label><select id="task-priority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></div></div><div class="field"><label for="task-category">Category</label><select id="task-category"></select></div></div><div class="dialog-actions"><button type="button" class="secondary" data-close="task-dialog">Cancel</button><button type="submit" class="primary" id="save-task">Create task</button></div></form></dialog>
-<dialog id="category-dialog"><div class="dialog-head"><h2>My categories</h2><button class="icon-btn" data-close="category-dialog" aria-label="Close"><svg><use href="#i-x"/></svg></button></div><div id="manage-list" class="manage-list"></div><form id="category-form"><div class="field"><label for="category-name">New category</label><input id="category-name" required maxlength="40" placeholder="e.g. Projects" autocomplete="off"></div><div class="dialog-actions"><button type="button" class="secondary" data-close="category-dialog">Done</button><button class="primary" type="submit">Add category</button></div></form></dialog>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a8 8 0 1 1-14.8 0"/><path d="M4.6 9a8 8 0 0 1 14.8 0"/></symbol>
+  <symbol id="i-kanban" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+</svg>
+
+<div class="shell">
+  <header class="command-dock">
+    <div class="brand-cluster">
+      <div class="brand-mark"><svg><use href="#i-orbit"/></svg></div>
+      <div class="brand-text">
+        <strong>Flowcontrol</strong>
+        <span>Horizon &amp; World Atlas</span>
+      </div>
+    </div>
+
+    <nav class="view-switcher" aria-label="Primary Workspace Mode">
+      <button type="button" class="switch-pill active" id="tab-board" data-mode="board">
+        <svg><use href="#i-kanban"/></svg>
+        Horizon Board
+        <span class="pill-num" id="board-total-pill">0</span>
+      </button>
+      <button type="button" class="switch-pill" id="tab-atlas" data-mode="atlas">
+        <svg><use href="#i-compass"/></svg>
+        Places Atlas
+        <span class="pill-num" id="atlas-total-pill">0</span>
+      </button>
+    </nav>
+
+    <div class="dock-right">
+      <div class="global-search">
+        <svg><use href="#i-search"/></svg>
+        <input type="search" id="global-search" placeholder="Filter workspace..." aria-label="Search workspace">
+        <span class="kbd-hint">/</span>
+      </div>
+      <button type="button" class="icon-circle" id="btn-theme" title="Switch Theme" aria-label="Switch Theme">
+        <svg><use href="#i-moon"/></svg>
+      </button>
+      <button type="button" class="btn-accent" id="btn-primary-create">
+        <svg><use href="#i-plus"/></svg>
+        <span id="primary-create-text">New Task</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="bento-header">
+    <div class="bento-card editorial-greeting">
+      <div>
+        <div class="eyebrow-row">
+          <span class="eyebrow-tag" id="greeting-eyebrow">Editorial Workspace</span>
+          <span class="date-stamp" id="live-date">--</span>
+        </div>
+        <h1 id="greeting-title">Shape your horizons.</h1>
+        <p id="greeting-copy">Drag tasks across time stages, run deep-work intervals, and pin destinations on your world atlas.</p>
+      </div>
+      <div class="stat-strip">
+        <div class="mini-metric">
+          <strong id="stat-due-today">0</strong>
+          <span>Today Focus</span>
+        </div>
+        <div class="mini-metric">
+          <strong id="stat-overdue-count" style="color:var(--crimson)">0</strong>
+          <span>Overdue</span>
+        </div>
+        <div class="mini-metric">
+          <strong id="stat-long-horizon">0</strong>
+          <span>Long Horizons</span>
+        </div>
+        <div class="mini-metric">
+          <strong id="stat-places-visited">0/0</strong>
+          <span>Places Visited</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bento-card capture-box">
+      <div class="eyebrow-row">
+        <span class="eyebrow-tag">Instant Capture</span>
+        <span class="date-stamp">Press N for full editor</span>
+      </div>
+      <form id="quick-capture-form">
+        <div class="capture-input-group">
+          <input type="text" id="quick-title" placeholder="Add a task or long-term milestone..." maxlength="150" autocomplete="off">
+          <button type="submit" class="btn-accent">Add</button>
+        </div>
+        <div class="capture-controls">
+          <div class="stage-selector" id="quick-stage-group">
+            <button type="button" class="chip-btn active" data-qstage="today">Today</button>
+            <button type="button" class="chip-btn" data-qstage="upcoming">Upcoming</button>
+            <button type="button" class="chip-btn" data-qstage="longtime">Long Time</button>
+            <button type="button" class="chip-btn" data-qstage="overdue">Overdue</button>
+          </div>
+          <select id="quick-prio" aria-label="Quick task priority" style="height:28px;padding:0 8px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);font-size:11.5px;font-weight:650">
+            <option value="medium">Medium</option>
+            <option value="high">High Prio</option>
+            <option value="low">Low Prio</option>
+          </select>
+        </div>
+      </form>
+    </div>
+
+    <div class="bento-card pomodoro-card">
+      <div class="pomo-top">
+        <span class="eyebrow-tag">Deep Work Timer</span>
+        <div class="pomo-modes">
+          <button type="button" class="pomo-mode active" data-mins="25">25m</button>
+          <button type="button" class="pomo-mode" data-mins="50">50m</button>
+          <button type="button" class="pomo-mode" data-mins="10">10m Break</button>
+        </div>
+      </div>
+      <div class="pomo-main">
+        <div>
+          <div class="pomo-time" id="pomo-clock">25:00</div>
+          <div class="pomo-sub" id="pomo-status">Ready · <span id="pomo-logged">0m</span> logged</div>
+        </div>
+        <div class="pomo-btns">
+          <button type="button" class="btn-accent" id="pomo-toggle"><svg><use href="#i-play"/></svg> Start</button>
+          <button type="button" class="icon-circle" id="pomo-reset" title="Reset Timer" aria-label="Reset Timer"><svg><use href="#i-reset"/></svg></button>
+        </div>
+      </div>
+      <div class="pomo-progress"><div class="pomo-bar" id="pomo-bar"></div></div>
+    </div>
+  </section>
+
+  <section id="section-board">
+    <div class="toolbar-row">
+      <div class="tag-filter-bar" id="category-filter-bar"></div>
+      <div class="utility-actions">
+        <select id="board-prio-filter" aria-label="Filter by priority" class="btn-soft">
+          <option value="all">All Priorities</option>
+          <option value="high">High Priority</option>
+          <option value="medium">Medium Priority</option>
+          <option value="low">Low Priority</option>
+        </select>
+        <button type="button" class="btn-soft" id="btn-manage-tags"><svg><use href="#i-tag"/></svg> Tags</button>
+        <button type="button" class="btn-soft" id="btn-export-json"><svg><use href="#i-down"/></svg> Export</button>
+        <button type="button" class="btn-soft" id="btn-import-json"><svg><use href="#i-up"/></svg> Import</button>
+        <input type="file" id="file-import" accept="application/json,.json" hidden>
+      </div>
+    </div>
+
+    <div class="board-grid" id="kanban-board">
+      <div class="horizon-col" data-stage="today">
+        <div class="col-head">
+          <div class="col-title-wrap">
+            <span class="col-indicator" style="background:var(--accent)"></span>
+            <h2>Today</h2>
+          </div>
+          <span class="col-count" id="count-col-today">0</span>
+        </div>
+        <div class="col-cards" id="cards-today"></div>
+      </div>
+
+      <div class="horizon-col" data-stage="upcoming">
+        <div class="col-head">
+          <div class="col-title-wrap">
+            <span class="col-indicator" style="background:var(--amber)"></span>
+            <h2>Upcoming</h2>
+          </div>
+          <span class="col-count" id="count-col-upcoming">0</span>
+        </div>
+        <div class="col-cards" id="cards-upcoming"></div>
+      </div>
+
+      <div class="horizon-col" data-stage="longtime">
+        <div class="col-head">
+          <div class="col-title-wrap">
+            <span class="col-indicator" style="background:var(--indigo)"></span>
+            <h2>Long Time</h2>
+          </div>
+          <span class="col-count" id="count-col-longtime">0</span>
+        </div>
+        <div class="col-cards" id="cards-longtime"></div>
+      </div>
+
+      <div class="horizon-col" data-stage="overdue">
+        <div class="col-head">
+          <div class="col-title-wrap">
+            <span class="col-indicator" style="background:var(--crimson)"></span>
+            <h2>Overdue</h2>
+          </div>
+          <span class="col-count" id="count-col-overdue">0</span>
+        </div>
+        <div class="col-cards" id="cards-overdue"></div>
+      </div>
+
+      <div class="horizon-col" data-stage="completed">
+        <div class="col-head">
+          <div class="col-title-wrap">
+            <span class="col-indicator" style="background:var(--emerald)"></span>
+            <h2>Completed</h2>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px">
+            <button type="button" class="mini-icon-btn danger" id="btn-purge-done" title="Clear completed" hidden><svg><use href="#i-trash"/></svg></button>
+            <span class="col-count" id="count-col-completed">0</span>
+          </div>
+        </div>
+        <div class="col-cards" id="cards-completed"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="section-atlas" hidden>
+    <div class="world-map-panel">
+      <div class="map-header">
+        <div class="map-title-block">
+          <h2>Interactive World Map</h2>
+          <p>Click any pin to inspect or highlight a destination, or click anywhere on the map to place a new pin.</p>
+        </div>
+        <div class="map-legend">
+          <span class="legend-item"><span class="legend-dot" style="background:var(--emerald)"></span> Visited</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--amber)"></span> Planning</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--accent)"></span> Want to Visit</span>
+          <button type="button" class="btn-soft" id="btn-clear-pin-selection" hidden>Show All Pins</button>
+        </div>
+      </div>
+      <div class="map-stage" id="world-map-stage">
+        <svg class="world-svg" id="world-svg" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid slice" aria-label="Interactive World Map">
+          <g id="map-grid-layer">
+            <line class="graticule" x1="0" y1="83.3" x2="1000" y2="83.3"/>
+            <line class="graticule" x1="0" y1="166.7" x2="1000" y2="166.7"/>
+            <line class="equator" x1="0" y1="250" x2="1000" y2="250"/>
+            <line class="graticule" x1="0" y1="333.3" x2="1000" y2="333.3"/>
+            <line class="graticule" x1="0" y1="416.7" x2="1000" y2="416.7"/>
+            <line class="graticule" x1="166.7" y1="0" x2="166.7" y2="500"/>
+            <line class="graticule" x1="333.3" y1="0" x2="333.3" y2="500"/>
+            <line class="equator" x1="500" y1="0" x2="500" y2="500"/>
+            <line class="graticule" x1="666.7" y1="0" x2="666.7" y2="500"/>
+            <line class="graticule" x1="833.3" y1="0" x2="833.3" y2="500"/>
+          </g>
+          <g id="map-continents">
+            <!-- North America -->
+            <path class="land-mass" d="M 55 72 L 105 56 L 165 52 L 235 46 L 295 62 L 325 94 L 302 128 L 285 152 L 266 178 L 242 204 L 222 222 L 198 212 L 178 192 L 154 166 L 136 135 L 116 105 L 78 96 Z"/>
+            <!-- Central America & Caribbean -->
+            <path class="land-mass" d="M 222 222 L 244 236 L 265 256 L 278 264 L 272 272 L 252 260 L 234 242 Z"/>
+            <path class="land-mass" d="M 276 212 L 306 216 L 302 224 L 274 220 Z"/>
+            <!-- Greenland -->
+            <path class="land-mass" d="M 332 22 L 398 16 L 426 42 L 396 76 L 352 74 L 336 48 Z"/>
+            <!-- South America -->
+            <path class="land-mass" d="M 278 266 L 316 264 L 358 292 L 386 322 L 372 365 L 344 412 L 318 456 L 302 464 L 294 432 L 292 384 L 282 342 L 272 302 Z"/>
+            <!-- UK & Ireland -->
+            <path class="land-mass" d="M 468 92 L 484 88 L 488 108 L 472 112 Z"/>
+            <path class="land-mass" d="M 456 98 L 465 96 L 466 107 L 456 108 Z"/>
+            <!-- Scandinavia -->
+            <path class="land-mass" d="M 512 46 L 548 36 L 576 48 L 564 82 L 538 86 L 516 74 Z"/>
+            <!-- Mainland Europe -->
+            <path class="land-mass" d="M 476 122 L 508 104 L 546 94 L 584 96 L 594 128 L 574 148 L 548 152 L 524 146 L 504 154 L 478 148 Z"/>
+            <!-- Africa -->
+            <path class="land-mass" d="M 474 166 L 524 162 L 568 176 L 596 208 L 614 232 L 592 276 L 576 324 L 552 364 L 532 366 L 516 326 L 508 282 L 476 254 L 456 226 L 458 192 Z"/>
+            <!-- Madagascar -->
+            <path class="land-mass" d="M 616 312 L 628 308 L 624 344 L 612 346 Z"/>
+            <!-- Asia & Middle East -->
+            <path class="land-mass" d="M 588 64 L 656 46 L 748 44 L 836 54 L 916 68 L 932 86 L 882 108 L 856 138 L 836 168 L 814 196 L 786 218 L 764 236 L 746 214 L 722 196 L 704 226 L 688 228 L 672 194 L 642 198 L 616 204 L 594 176 L 586 136 L 594 96 Z"/>
+            <!-- Japan -->
+            <path class="land-mass" d="M 874 134 L 888 126 L 892 148 L 876 164 L 866 158 Z"/>
+            <!-- Southeast Asia Islands (Sumatra, Java, Borneo, Philippines) -->
+            <path class="land-mass" d="M 756 244 L 778 264 L 772 272 L 750 252 Z"/>
+            <path class="land-mass" d="M 782 274 L 816 278 L 814 285 L 780 282 Z"/>
+            <path class="land-mass" d="M 804 238 L 832 236 L 834 262 L 806 264 Z"/>
+            <path class="land-mass" d="M 842 198 L 854 202 L 852 228 L 840 224 Z"/>
+            <!-- Australia -->
+            <path class="land-mass" d="M 816 318 L 866 308 L 908 326 L 916 368 L 886 394 L 844 388 L 814 364 Z"/>
+            <!-- New Zealand -->
+            <path class="land-mass" d="M 944 406 L 958 398 L 962 418 L 946 432 Z"/>
+          </g>
+          <g id="map-pins-layer"></g>
+        </svg>
+
+        <div class="map-inspector" id="map-inspector" hidden>
+          <div class="map-inspector-info">
+            <strong id="inspector-name">Destination</strong>
+            <span id="inspector-meta">Region · Coordinates</span>
+          </div>
+          <button type="button" class="btn-soft" id="inspector-edit">Edit</button>
+          <button type="button" class="mini-icon-btn" id="inspector-close" aria-label="Close inspector"><svg><use href="#i-x"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toolbar-row">
+      <div class="tag-filter-bar" id="atlas-status-bar">
+        <button type="button" class="tag-pill active" data-astatus="all">All Destinations</button>
+        <button type="button" class="tag-pill" data-astatus="wishlist">Want to Visit</button>
+        <button type="button" class="tag-pill" data-astatus="planning">Planning</button>
+        <button type="button" class="tag-pill" data-astatus="visited">Visited</button>
+      </div>
+      <div class="utility-actions">
+        <button type="button" class="btn-accent" id="btn-new-place"><svg><use href="#i-plus"/></svg> Add Destination</button>
+      </div>
+    </div>
+    <div class="atlas-grid" id="atlas-grid"></div>
+  </section>
+</div>
+
+<dialog id="modal-task">
+  <div class="dialog-top">
+    <h2 id="modal-task-heading">Create Task</h2>
+    <button type="button" class="icon-circle" data-close="modal-task" aria-label="Close"><svg><use href="#i-x"/></svg></button>
+  </div>
+  <form id="form-task" class="form-grid">
+    <div class="field">
+      <label for="t-title">Task Title *</label>
+      <input type="text" id="t-title" required maxlength="150" placeholder="What needs to be accomplished?">
+    </div>
+    <div class="two-cols">
+      <div class="field">
+        <label for="t-stage">Horizon Stage</label>
+        <select id="t-stage">
+          <option value="today">Today</option>
+          <option value="upcoming">Upcoming</option>
+          <option value="longtime">Long Time</option>
+          <option value="overdue">Overdue</option>
+          <option value="completed">Completed</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="t-date">Target / Due Date</label>
+        <input type="date" id="t-date">
+      </div>
+    </div>
+    <div class="two-cols">
+      <div class="field">
+        <label for="t-priority">Priority</label>
+        <select id="t-priority">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="t-category">Category Tag</label>
+        <select id="t-category"></select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="t-notes">Notes</label>
+      <textarea id="t-notes" maxlength="2000" placeholder="Context, links, or milestones..."></textarea>
+    </div>
+    <div class="field">
+      <label for="t-subtasks">Subtasks (one step per line)</label>
+      <textarea id="t-subtasks" maxlength="2000" placeholder="Step 1&#10;Step 2&#10;Step 3"></textarea>
+    </div>
+    <div class="dialog-actions">
+      <button type="button" class="btn-soft" data-close="modal-task">Cancel</button>
+      <button type="submit" class="btn-accent">Save Task</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="modal-place">
+  <div class="dialog-top">
+    <h2 id="modal-place-heading">Add Destination</h2>
+    <button type="button" class="icon-circle" data-close="modal-place" aria-label="Close"><svg><use href="#i-x"/></svg></button>
+  </div>
+  <form id="form-place" class="form-grid">
+    <div class="field">
+      <label for="pl-name">Destination Name *</label>
+      <div class="geo-row">
+        <input type="text" id="pl-name" required maxlength="120" placeholder="e.g. Kyoto, Reykjavik, Patagonia, Chennai">
+        <button type="button" class="btn-soft" id="btn-geocode-lookup" title="Auto-fill coordinates from city or country">
+          <svg><use href="#i-globe"/></svg> Locate
+        </button>
+      </div>
+    </div>
+    <div class="two-cols">
+      <div class="field">
+        <label for="pl-region">Country / Region</label>
+        <input type="text" id="pl-region" maxlength="80" placeholder="e.g. Japan, Iceland">
+      </div>
+      <div class="field">
+        <label for="pl-status">Journey Status</label>
+        <select id="pl-status">
+          <option value="wishlist">Want to Visit</option>
+          <option value="planning">Planning</option>
+          <option value="visited">Visited</option>
+        </select>
+      </div>
+    </div>
+    <div class="two-cols">
+      <div class="field">
+        <label for="pl-lat">Latitude (-90 to 90)</label>
+        <input type="number" step="any" min="-90" max="90" id="pl-lat" placeholder="e.g. 35.0116">
+      </div>
+      <div class="field">
+        <label for="pl-lng">Longitude (-180 to 180)</label>
+        <input type="number" step="any" min="-180" max="180" id="pl-lng" placeholder="e.g. 135.7681">
+      </div>
+    </div>
+    <div class="two-cols">
+      <div class="field">
+        <label for="pl-season">Ideal Season / Target Year</label>
+        <input type="text" id="pl-season" maxlength="40" placeholder="e.g. Nov – Feb · 2027">
+      </div>
+      <div class="field">
+        <label for="pl-budget">Est. Budget / Style</label>
+        <input type="text" id="pl-budget" maxlength="40" placeholder="e.g. $2,400 · Cultural">
+      </div>
+    </div>
+    <div class="field">
+      <label for="pl-notes">Travel Notes &amp; Highlights</label>
+      <textarea id="pl-notes" maxlength="2000" placeholder="Routes, landmarks, local food, or itinerary ideas..."></textarea>
+    </div>
+    <div class="dialog-actions">
+      <button type="button" class="btn-soft" data-close="modal-place">Cancel</button>
+      <button type="submit" class="btn-accent">Save Destination</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="modal-tags">
+  <div class="dialog-top">
+    <h2>Category Tags</h2>
+    <button type="button" class="icon-circle" data-close="modal-tags" aria-label="Close"><svg><use href="#i-x"/></svg></button>
+  </div>
+  <div class="cat-list-modal" id="tags-modal-list"></div>
+  <form id="form-tag" class="form-grid">
+    <div class="field">
+      <label for="tag-name-input">New Tag Label</label>
+      <input type="text" id="tag-name-input" required maxlength="32" placeholder="e.g. Architecture, Health, Ventures">
+    </div>
+    <div class="field">
+      <label>Color Swatch</label>
+      <div class="swatch-row" id="tag-swatch-row"></div>
+    </div>
+    <div class="dialog-actions">
+      <button type="button" class="btn-soft" data-close="modal-tags">Close</button>
+      <button type="submit" class="btn-accent">Add Tag</button>
+    </div>
+  </form>
+</dialog>
+
 <div class="toast" id="toast" role="status" hidden></div>
+
 <script>
-const $=id=>document.getElementById(id);
-const icon=name=>`<svg aria-hidden="true"><use href="#i-${name}"/></svg>`;
-const key='orbit-tasks-v1';
-const defaultCategories=[{id:'personal',name:'Personal',color:'#ff525b'},{id:'study',name:'Study',color:'#c1b9bc'},{id:'work',name:'Work',color:'#f5be77'}];
-const palette=['#ff525b','#c1b9bc','#f5be77','#77d9b0','#f29dbd','#ad6069','#e8a58b'];
-const views={all:'All tasks',today:'Today',upcoming:'Upcoming',overdue:'Overdue',completed:'Completed'};
-const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
-const dateKey=(date=new Date())=>`${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
-const dayOffset=n=>{const d=new Date();d.setDate(d.getDate()+n);return dateKey(d)};
-let state={tasks:[],categories:defaultCategories.map(c=>({...c})),theme:'dark'};
-let currentView='all',editing=null,toastTimer,storageOK=true;
-function normalize(data){
- if(!data||!Array.isArray(data.tasks)||!Array.isArray(data.categories))throw Error('Invalid backup');
- const ids=new Set();
- const categories=data.categories.filter(c=>c&&typeof c.name==='string'&&c.name.trim()).map(c=>{let id=typeof c.id==='string'&&c.id&&!ids.has(c.id)?c.id:uid();ids.add(id);return {id,name:c.name.trim().slice(0,40),color:palette.includes(c.color)?c.color:({'#a8a5ff':'#ff525b','#6ecfe7':'#c1b9bc','#b5a2e5':'#ad6069'}[c.color]||palette[ids.size%palette.length])}});
- const taskIds=new Set();
- const tasks=data.tasks.filter(t=>t&&typeof t.title==='string'&&t.title.trim()).map(t=>{let id=typeof t.id==='string'&&t.id&&!taskIds.has(t.id)?t.id:uid();taskIds.add(id);return {id,title:t.title.trim().slice(0,150),notes:typeof t.notes==='string'?t.notes.slice(0,2000):'',date:typeof t.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(t.date)&&!isNaN(new Date(t.date+'T00:00:00').getTime())?t.date:'',priority:['low','medium','high'].includes(t.priority)?t.priority:'medium',category:ids.has(t.category)?t.category:'',done:t.done===true,created:Number.isFinite(t.created)?t.created:Date.now()}});
- return {tasks,categories,theme:data.theme==='light'?'light':'dark'};
+const STORAGE_KEY = 'flowcontrol_world_atlas_v4';
+const TAG_COLORS = ['#d94e34', '#0f766e', '#4338ca', '#b45309', '#be185d', '#15803d', '#6d28d9'];
+const STAGES = ['today', 'upcoming', 'longtime', 'overdue', 'completed'];
+const STAGE_LABELS = {
+  today: 'Today',
+  upcoming: 'Upcoming',
+  longtime: 'Long Time',
+  overdue: 'Overdue',
+  completed: 'Completed'
+};
+const PLACE_CYCLE = ['wishlist', 'planning', 'visited'];
+const PLACE_LABELS = {
+  wishlist: 'Want to Visit',
+  planning: 'Planning',
+  visited: 'Visited'
+};
+
+const GEO_DIRECTORY = {
+  'kyoto': { lat: 35.0116, lng: 135.7681, region: 'Japan' },
+  'tokyo': { lat: 35.6762, lng: 139.6503, region: 'Japan' },
+  'osaka': { lat: 34.6937, lng: 135.5023, region: 'Japan' },
+  'japan': { lat: 36.2048, lng: 138.2529, region: 'East Asia' },
+  'seoul': { lat: 37.5665, lng: 126.9780, region: 'South Korea' },
+  'south korea': { lat: 35.9078, lng: 127.7669, region: 'East Asia' },
+  'chennai': { lat: 13.0827, lng: 80.2707, region: 'Tamil Nadu, India' },
+  'munnar': { lat: 10.0889, lng: 77.0595, region: 'Kerala, India' },
+  'ooty': { lat: 11.4102, lng: 76.6950, region: 'Tamil Nadu, India' },
+  'bengaluru': { lat: 12.9716, lng: 77.5946, region: 'Karnataka, India' },
+  'mumbai': { lat: 19.0760, lng: 72.8777, region: 'Maharashtra, India' },
+  'delhi': { lat: 28.6139, lng: 77.2090, region: 'India' },
+  'ladakh': { lat: 34.1526, lng: 77.5771, region: 'India' },
+  'india': { lat: 20.5937, lng: 78.9629, region: 'South Asia' },
+  'singapore': { lat: 1.3521, lng: 103.8198, region: 'Southeast Asia' },
+  'bangkok': { lat: 13.7563, lng: 100.5018, region: 'Thailand' },
+  'thailand': { lat: 15.8700, lng: 100.9925, region: 'Southeast Asia' },
+  'bali': { lat: -8.3405, lng: 115.0920, region: 'Indonesia' },
+  'hanoi': { lat: 21.0285, lng: 105.8542, region: 'Vietnam' },
+  'london': { lat: 51.5074, lng: -0.1278, region: 'United Kingdom' },
+  'uk': { lat: 55.3781, lng: -3.4360, region: 'Europe' },
+  'united kingdom': { lat: 55.3781, lng: -3.4360, region: 'Europe' },
+  'paris': { lat: 48.8566, lng: 2.3522, region: 'France' },
+  'france': { lat: 46.2276, lng: 2.2137, region: 'Europe' },
+  'rome': { lat: 41.9028, lng: 12.4964, region: 'Italy' },
+  'dolomites': { lat: 46.4102, lng: 11.8440, region: 'South Tyrol, Italy' },
+  'italy': { lat: 41.8719, lng: 12.5674, region: 'Europe' },
+  'zurich': { lat: 47.3769, lng: 8.5417, region: 'Switzerland' },
+  'switzerland': { lat: 46.8182, lng: 8.2275, region: 'Europe' },
+  'berlin': { lat: 52.5200, lng: 13.4050, region: 'Germany' },
+  'amsterdam': { lat: 52.3676, lng: 4.9041, region: 'Netherlands' },
+  'barcelona': { lat: 41.3874, lng: 2.1686, region: 'Spain' },
+  'lisbon': { lat: 38.7223, lng: -9.1393, region: 'Portugal' },
+  'reykjavik': { lat: 64.1466, lng: -21.9426, region: 'Iceland' },
+  'iceland': { lat: 64.9631, lng: -19.0208, region: 'Nordics' },
+  'oslo': { lat: 59.9139, lng: 10.7522, region: 'Norway' },
+  'norway': { lat: 60.4720, lng: 8.4689, region: 'Nordics' },
+  'stockholm': { lat: 59.3293, lng: 18.0686, region: 'Sweden' },
+  'athens': { lat: 37.9838, lng: 23.7275, region: 'Greece' },
+  'istanbul': { lat: 41.0082, lng: 28.9784, region: 'Turkey' },
+  'dubai': { lat: 25.2048, lng: 55.2708, region: 'UAE' },
+  'cairo': { lat: 30.0444, lng: 31.2357, region: 'Egypt' },
+  'cape town': { lat: -33.9249, lng: 18.4241, region: 'South Africa' },
+  'nairobi': { lat: -1.2921, lng: 36.8219, region: 'Kenya' },
+  'marrakech': { lat: 31.6295, lng: -7.9811, region: 'Morocco' },
+  'new york': { lat: 40.7128, lng: -74.0060, region: 'USA' },
+  'san francisco': { lat: 37.7749, lng: -122.4194, region: 'California, USA' },
+  'los angeles': { lat: 34.0522, lng: -118.2437, region: 'California, USA' },
+  'seattle': { lat: 47.6062, lng: -122.3321, region: 'Washington, USA' },
+  'usa': { lat: 37.0902, lng: -95.7129, region: 'North America' },
+  'toronto': { lat: 43.6532, lng: -79.3832, region: 'Canada' },
+  'vancouver': { lat: 49.2827, lng: -123.1207, region: 'Canada' },
+  'canada': { lat: 56.1304, lng: -106.3468, region: 'North America' },
+  'mexico city': { lat: 19.4326, lng: -99.1332, region: 'Mexico' },
+  'rio de janeiro': { lat: -22.9068, lng: -43.1729, region: 'Brazil' },
+  'brazil': { lat: -14.2350, lng: -51.9253, region: 'South America' },
+  'cusco': { lat: -13.5319, lng: -71.9675, region: 'Peru' },
+  'peru': { lat: -9.1900, lng: -75.0152, region: 'South America' },
+  'patagonia': { lat: -41.8101, lng: -68.9063, region: 'Argentina & Chile' },
+  'santiago': { lat: -33.4489, lng: -70.6693, region: 'Chile' },
+  'buenos aires': { lat: -34.6037, lng: -58.3816, region: 'Argentina' },
+  'sydney': { lat: -33.8688, lng: 151.2093, region: 'Australia' },
+  'melbourne': { lat: -37.8136, lng: 144.9631, region: 'Australia' },
+  'australia': { lat: -25.2744, lng: 133.7751, region: 'Oceania' },
+  'queenstown': { lat: -45.0312, lng: 168.6626, region: 'New Zealand' },
+  'new zealand': { lat: -40.9006, lng: 174.8860, region: 'Oceania' }
+};
+
+const $ = id => document.getElementById(id);
+const icon = name => `<svg aria-hidden="true"><use href="#i-${name}"/></svg>`;
+const uid = () => (globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + Math.random().toString(36).slice(2));
+const todayISO = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const addDaysISO = n => { const d = new Date(); d.setDate(d.getDate() + n); return todayISO(d); };
+
+function latLngToSvg(lat, lng) {
+  const clampedLat = Math.max(-85, Math.min(85, Number(lat) || 0));
+  const clampedLng = Math.max(-180, Math.min(180, Number(lng) || 0));
+  const x = ((clampedLng + 180) / 360) * 1000;
+  const y = ((90 - clampedLat) / 180) * 500;
+  return { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)) };
 }
-try{const raw=localStorage.getItem(key);if(raw)state=normalize(JSON.parse(raw));}catch(e){storageOK=false;}
-function save(){try{localStorage.setItem(key,JSON.stringify(state));storageOK=true;}catch(e){storageOK=false;}$('save-status').textContent=storageOK?'Saved on this device':'Local saving unavailable — export backup';}
-function notify(message){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3200);}
-function setTheme(){document.documentElement.dataset.theme=state.theme;document.querySelector('meta[name=theme-color]').content=state.theme==='dark'?'#0b0b0c':'#f7f4f4';$('theme').innerHTML=icon(state.theme==='dark'?'sun':'moon');$('theme').setAttribute('aria-label',`Switch to ${state.theme==='dark'?'light':'dark'} theme`);}
-function element(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el;}
-function action(label,name,fn,cls=''){const b=element('button','icon-btn '+cls);b.type='button';b.title=label;b.setAttribute('aria-label',label);b.innerHTML=icon(name);b.addEventListener('click',fn);return b;}
-function matchView(t,v){const today=dateKey();if(v==='all')return true;if(v==='today')return !t.done&&t.date===today;if(v==='upcoming')return !t.done&&t.date>today;if(v==='overdue')return !t.done&&t.date&&t.date<today;if(v==='completed')return t.done;return v.startsWith('cat:')&&t.category===v.slice(4);}
-function getViewName(){return views[currentView]||state.categories.find(c=>'cat:'+c.id===currentView)?.name||'All tasks';}
-function closeMenu(){ $('sidebar').classList.remove('open');$('overlay').classList.remove('open');$('mobile-menu').setAttribute('aria-expanded','false');}
-function chooseView(view){currentView=view;$('search').value='';$('status-filter').value='all';closeMenu();render();}
-function renderNav(){Object.keys(views).forEach(v=>{const b=document.querySelector(`[data-view="${v}"]`);b.classList.toggle('active',v===currentView);b.setAttribute('aria-current',v===currentView?'page':'false');$('count-'+v).textContent=state.tasks.filter(t=>matchView(t,v)).length;});$('categories').replaceChildren();state.categories.forEach(c=>{const b=element('button',currentView==='cat:'+c.id?'active':'');b.setAttribute('aria-current',currentView==='cat:'+c.id?'page':'false');const dot=element('span','dot');dot.style.setProperty('--cat',c.color);b.append(dot,element('span','',c.name),element('span','count',state.tasks.filter(t=>t.category===c.id).length));b.addEventListener('click',()=>chooseView('cat:'+c.id));$('categories').append(b);});}
-function renderStats(){const total=state.tasks.length,done=state.tasks.filter(t=>t.done).length,p=total?Math.round(done/total*100):0;$('total').textContent=total;$('pending').textContent=total-done;$('done').textContent=done;$('percent').textContent=p+'%';$('ring').style.setProperty('--progress',p+'%');$('progress-fill').style.width=p+'%';$('progress-track').setAttribute('aria-valuenow',p);$('progress-text').textContent=total?`${done} of ${total} tasks completed.${p===100?' Great work!':''}`:'Add a task to get started.';$('clear-completed').hidden=!done;}
-function formatDate(value){if(value===dateKey())return 'Today';if(value===dayOffset(1))return 'Tomorrow';return new Date(value+'T00:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric',...(value.slice(0,4)!==dateKey().slice(0,4)?{year:'numeric'}:{})});}
-function renderTasks(){const q=$('search').value.trim().toLowerCase(),status=$('status-filter').value,sort=$('sort').value,rank={high:0,medium:1,low:2};let tasks=state.tasks.filter(t=>matchView(t,currentView)&&(status==='all'||(status==='done'?t.done:!t.done))&&[t.title,t.notes,state.categories.find(c=>c.id===t.category)?.name||''].join(' ').toLowerCase().includes(q));const byDate=(a,b)=>(a.date||'9999-99-99').localeCompare(b.date||'9999-99-99');tasks.sort((a,b)=>sort==='alpha'?a.title.localeCompare(b.title):sort==='newest'?b.created-a.created:sort==='date'?byDate(a,b)||b.created-a.created:sort==='priority'?rank[a.priority]-rank[b.priority]||byDate(a,b):Number(a.done)-Number(b.done)||byDate(a,b)||rank[a.priority]-rank[b.priority]||b.created-a.created);$('result-count').textContent=`${tasks.length} ${tasks.length===1?'task':'tasks'}`;$('tasks').replaceChildren();if(!tasks.length){const empty=element('div','empty');const emblem=element('div','empty-icon');emblem.innerHTML=icon('list');empty.append(emblem,element('h3','',q||status!=='all'?'No matching tasks':currentView==='completed'?'No completed tasks yet':'All clear here'),element('p','',q||status!=='all'?'Try another search or filter.':currentView==='completed'?'Completed tasks will appear here.':'Your next step starts with a task.'));const actions=element('div','empty-actions');if(q||status!=='all'){const b=element('button','secondary','Reset filters');b.onclick=()=>{$('search').value='';$('status-filter').value='all';renderTasks();};actions.append(b);}else if(currentView!=='completed'){const b=element('button','primary','Create a task');b.onclick=()=>openTask();actions.append(b);if(!state.tasks.length){const demo=element('button','secondary','Try sample tasks');demo.onclick=addDemo;actions.append(demo);}}empty.append(actions);$('tasks').append(empty);}else tasks.forEach(t=>{const row=element('article','task'+(t.done?' done':''));const check=element('input','check');check.type='checkbox';check.checked=t.done;check.setAttribute('aria-label',`${t.done?'Mark incomplete':'Complete'}: ${t.title}`);check.onchange=()=>{t.done=check.checked;save();render();notify(t.done?'Task completed.':'Task reopened.');};const content=element('div','');content.append(element('h3','task-title',t.title));if(t.notes)content.append(element('p','task-notes',t.notes));const meta=element('div','meta');const c=state.categories.find(c=>c.id===t.category);if(c){const cat=element('span','meta-item');const dot=element('span','dot');dot.style.setProperty('--cat',c.color);cat.append(dot,document.createTextNode(c.name));meta.append(cat);}if(t.date){const d=element('span','meta-item'+(!t.done&&t.date<dateKey()?' overdue':''));d.innerHTML=icon('calendar');d.append(document.createTextNode(formatDate(t.date)+(!t.done&&t.date<dateKey()?' · overdue':'')));meta.append(d);}meta.append(element('span','priority '+t.priority,t.priority[0].toUpperCase()+t.priority.slice(1)));content.append(meta);const controls=element('div','task-actions');controls.append(action('Edit '+t.title,'edit',()=>openTask(t)),action('Delete '+t.title,'trash',()=>{if(confirm(`Delete “${t.title}”?`)){state.tasks=state.tasks.filter(x=>x.id!==t.id);save();render();notify('Task deleted.');}},'delete'));row.append(check,content,controls);$('tasks').append(row);});$('footer-text').textContent=tasks.length?`Showing ${tasks.length} of ${state.tasks.length} tasks`:'You’re in control of your day.';}
-function render(){renderNav();renderStats();$('view-title').textContent=getViewName();$('crumb-view').textContent=getViewName();$('date-label').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});renderTasks();}
-function openTask(t=null){editing=t?.id||null;$('task-form').reset();$('task-name').setCustomValidity('');$('dialog-title').textContent=t?'Edit task':'New task';$('save-task').textContent=t?'Save changes':'Create task';$('task-category').replaceChildren(new Option('Uncategorized',''));state.categories.forEach(c=>$('task-category').add(new Option(c.name,c.id)));$('task-name').value=t?.title||'';$('task-notes').value=t?.notes||'';$('task-date').value=t?t.date:(currentView==='today'?dateKey():'');$('task-priority').value=t?.priority||'medium';$('task-category').value=t?t.category:(currentView.startsWith('cat:')?currentView.slice(4):'');$('task-dialog').showModal();$('task-name').focus();}
-$('task-form').onsubmit=e=>{e.preventDefault();const title=$('task-name').value.trim();if(!title){$('task-name').setCustomValidity('Enter a task title.');$('task-name').reportValidity();return;}const existing=state.tasks.find(t=>t.id===editing);const task={id:existing?.id||uid(),title,notes:$('task-notes').value.trim(),date:$('task-date').value,priority:$('task-priority').value,category:$('task-category').value,done:existing?.done||false,created:existing?.created||Date.now()};if(existing)Object.assign(existing,task);else state.tasks.push(task);$('task-dialog').close();if(!matchView(task,currentView))currentView='all';$('search').value='';$('status-filter').value='all';save();render();notify(existing?'Task updated.':'Task created.');};
-$('task-name').oninput=()=>$('task-name').setCustomValidity('');
-function renderCategoryManager(){$('manage-list').replaceChildren();state.categories.forEach(c=>{const row=element('div','manage-row');const dot=element('span','dot');dot.style.setProperty('--cat',c.color);row.append(dot,element('span','',c.name),action('Delete category '+c.name,'trash',()=>{if(!confirm(`Remove “${c.name}”? Its tasks will become uncategorized.`))return;state.categories=state.categories.filter(x=>x.id!==c.id);state.tasks.forEach(t=>{if(t.category===c.id)t.category='';});if(currentView==='cat:'+c.id)currentView='all';save();render();renderCategoryManager();}));$('manage-list').append(row);});}
-$('manage-cats').onclick=()=>{closeMenu();renderCategoryManager();$('category-dialog').showModal();};$('category-form').onsubmit=e=>{e.preventDefault();const name=$('category-name').value.trim();if(!name||state.categories.some(c=>c.name.toLowerCase()===name.toLowerCase())){notify('Enter a unique category name.');return;}state.categories.push({id:uid(),name,color:palette[state.categories.length%palette.length]});$('category-name').value='';save();render();renderCategoryManager();notify('Category added.');};
-function addDemo(){const sample=[['Plan the week','Write down three important goals.',dateKey(),'high','personal',false],['Review study notes','Spend 25 minutes on a focused review.',dayOffset(1),'medium','study',false],['Organize project files','Clean up the project folder.',dayOffset(3),'low','work',false],['Set up my workspace','Ready for a fresh start.','','low','personal',true]];sample.forEach(([title,notes,date,priority,category,done],i)=>state.tasks.push({id:uid(),title,notes,date,priority,category:state.categories.some(c=>c.id===category)?category:'',done,created:Date.now()-i}));chooseView('all');save();notify('Sample tasks added.');}
-$('export').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=element('a');a.href=url;a.download=`flowcontrol-backup-${dateKey()}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);notify('Backup exported.');};
-$('import').onclick=()=>$('import-file').click();$('import-file').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>5*1024*1024)throw Error('File too large');const next=normalize(JSON.parse(await file.text()));if(confirm('Replace your current tasks and categories with this backup?')){state=next;setTheme();chooseView('all');save();notify('Backup imported.');}}catch(err){notify('Could not import. Choose a valid Flowcontrol backup.');}finally{e.target.value='';}};
-$('clear-completed').onclick=()=>{if(confirm('Permanently delete all completed tasks?')){state.tasks=state.tasks.filter(t=>!t.done);save();render();notify('Completed tasks cleared.');}};
-$('theme').onclick=()=>{state.theme=state.theme==='dark'?'light':'dark';setTheme();save();};$('new-task').onclick=()=>openTask();$('quick-add').onclick=()=>openTask();$('views').onclick=e=>{const b=e.target.closest('button[data-view]');if(b)chooseView(b.dataset.view);};['search','status-filter','sort'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',renderTasks));document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());$('mobile-menu').onclick=()=>{const open=$('sidebar').classList.toggle('open');$('overlay').classList.toggle('open',open);$('mobile-menu').setAttribute('aria-expanded',String(open));};$('overlay').onclick=closeMenu;document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();if(e.key.toLowerCase()==='n'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)&&!document.querySelector('dialog[open]')){e.preventDefault();openTask();}});document.addEventListener('visibilitychange',()=>{if(!document.hidden)render();});
-setTheme();render();$('save-status').textContent=storageOK?'Saved on this device':'Local saving unavailable — export backup';
+
+function svgToLatLng(x, y) {
+  const lng = (x / 1000) * 360 - 180;
+  const lat = 90 - (y / 500) * 180;
+  return {
+    lat: Number(Math.max(-85, Math.min(85, lat)).toFixed(4)),
+    lng: Number(Math.max(-180, Math.min(180, lng)).toFixed(4))
+  };
+}
+
+function lookupGeo(query) {
+  if (!query) return null;
+  const clean = query.trim().toLowerCase();
+  if (GEO_DIRECTORY[clean]) return GEO_DIRECTORY[clean];
+  for (const [key, coords] of Object.entries(GEO_DIRECTORY)) {
+    if (clean.includes(key) || key.includes(clean)) return coords;
+  }
+  return null;
+}
+
+function defaultSeed() {
+  return {
+    theme: 'light',
+    loggedMinutes: 50,
+    categories: [
+      { id: 'tag-product', name: 'Product & Code', color: '#4338ca' },
+      { id: 'tag-life', name: 'Personal', color: '#d94e34' },
+      { id: 'tag-craft', name: 'Deep Craft', color: '#0f766e' }
+    ],
+    tasks: [
+      {
+        id: uid(),
+        title: 'Finalize Q4 system architecture blueprint',
+        notes: 'Review edge caching strategy and database read-replica failover benchmarks.',
+        stage: 'today',
+        date: todayISO(),
+        priority: 'high',
+        category: 'tag-product',
+        subtasks: [
+          { id: uid(), text: 'Audit latency percentiles across regions', done: true },
+          { id: uid(), text: 'Document schema migration checklist', done: false }
+        ],
+        created: Date.now() - 1000
+      },
+      {
+        id: uid(),
+        title: 'Prepare design critique deck',
+        notes: 'Highlight Bento layout ergonomics and interactive world map workflow.',
+        stage: 'today',
+        date: todayISO(),
+        priority: 'medium',
+        category: 'tag-craft',
+        subtasks: [],
+        created: Date.now() - 2000
+      },
+      {
+        id: uid(),
+        title: 'Book winter rail passes & accommodation',
+        notes: 'Compare flexible sleeper routes and mountain town stays.',
+        stage: 'upcoming',
+        date: addDaysISO(9),
+        priority: 'medium',
+        category: 'tag-life',
+        subtasks: [],
+        created: Date.now() - 3000
+      },
+      {
+        id: uid(),
+        title: 'Publish open-source local-first sync engine',
+        notes: 'Multi-quarter engineering milestone: CRDT core, indexedDB adapter, and docs.',
+        stage: 'longtime',
+        date: addDaysISO(110),
+        priority: 'high',
+        category: 'tag-product',
+        subtasks: [
+          { id: uid(), text: 'Implement deterministic state merge', done: true },
+          { id: uid(), text: 'Benchmark 50k offline mutations', done: true },
+          { id: uid(), text: 'Write interactive playground & release v1.0', done: false }
+        ],
+        created: Date.now() - 4000
+      },
+      {
+        id: uid(),
+        title: 'Complete conversational Japanese N4 milestone',
+        notes: 'Steady long-horizon study: 20 minutes daily immersion + kanji drills.',
+        stage: 'longtime',
+        date: '',
+        priority: 'low',
+        category: 'tag-craft',
+        subtasks: [],
+        created: Date.now() - 5000
+      },
+      {
+        id: uid(),
+        title: 'Submit annual tax & expense reconciliation',
+        notes: 'Gather Q1–Q3 receipts and contractor invoices.',
+        stage: 'overdue',
+        date: addDaysISO(-3),
+        priority: 'high',
+        category: 'tag-life',
+        subtasks: [],
+        created: Date.now() - 5500
+      },
+      {
+        id: uid(),
+        title: 'Calibrate dual-monitor studio lighting',
+        notes: 'Balanced warm-neutral bias lighting for evening deep work.',
+        stage: 'completed',
+        date: todayISO(),
+        priority: 'low',
+        category: 'tag-life',
+        subtasks: [],
+        created: Date.now() - 6000
+      }
+    ],
+    places: [
+      {
+        id: uid(),
+        name: 'Kyoto & Uji',
+        region: 'Japan',
+        lat: 35.0116,
+        lng: 135.7681,
+        status: 'planning',
+        season: 'Autumn 2027',
+        budget: '$2,600 · Cultural',
+        notes: 'Dawn walk at Fushimi Inari, Philosopher’s Path, and ceremonial matcha tasting in Uji.',
+        created: Date.now() - 100
+      },
+      {
+        id: uid(),
+        name: 'Dolomites & Seceda',
+        region: 'South Tyrol, Italy',
+        lat: 46.4102,
+        lng: 11.8440,
+        status: 'wishlist',
+        season: 'Sept 2028',
+        budget: '$3,100 · Alpine',
+        notes: 'Alta Via 1 ridge trails, rifugio stays, and sunrise photography at Odle peaks.',
+        created: Date.now() - 200
+      },
+      {
+        id: uid(),
+        name: 'Patagonia & Fitz Roy',
+        region: 'Argentina & Chile',
+        lat: -41.8101,
+        lng: -68.9063,
+        status: 'wishlist',
+        season: 'Jan 2029',
+        budget: '$3,800 · Expedition',
+        notes: 'El Chalten granite spires, Perito Moreno glacier, and Torres del Paine W trek.',
+        created: Date.now() - 250
+      },
+      {
+        id: uid(),
+        name: 'Munnar & Top Station',
+        region: 'Kerala, India',
+        lat: 10.0889,
+        lng: 77.0595,
+        status: 'visited',
+        season: 'Visited',
+        budget: 'Weekend · Hills',
+        notes: 'Rolling emerald tea plantations, misty hairpin roads, and Eravikulam ridge views.',
+        created: Date.now() - 300
+      },
+      {
+        id: uid(),
+        name: 'Reykjavik & Golden Circle',
+        region: 'Iceland',
+        lat: 64.1466,
+        lng: -21.9426,
+        status: 'visited',
+        season: 'Visited',
+        budget: '$2,900 · Nordic',
+        notes: 'Black sand beaches at Vik, geothermal lagoons, and midnight aurora watch.',
+        created: Date.now() - 350
+      }
+    ]
+  };
+}
+
+let state = defaultSeed();
+let workspaceMode = 'board';
+let quickStage = 'today';
+let selectedCategoryFilter = 'all';
+let atlasStatusFilter = 'all';
+let selectedPinId = null;
+let editingTaskId = null;
+let editingPlaceId = null;
+let selectedTagColor = TAG_COLORS[0];
+let draggedTaskId = null;
+let toastTimeout = null;
+
+let pomoTotalSecs = 25 * 60;
+let pomoRemainingSecs = 25 * 60;
+let pomoTimer = null;
+
+function validateState(raw) {
+  if (!raw || typeof raw !== 'object') throw new Error('Invalid JSON');
+  const catIds = new Set();
+  const categories = Array.isArray(raw.categories)
+    ? raw.categories.filter(c => c && typeof c.name === 'string' && c.name.trim()).map(c => {
+        const id = typeof c.id === 'string' && c.id && !catIds.has(c.id) ? c.id : uid();
+        catIds.add(id);
+        return {
+          id,
+          name: c.name.trim().slice(0, 32),
+          color: TAG_COLORS.includes(c.color) ? c.color : TAG_COLORS[catIds.size % TAG_COLORS.length]
+        };
+      })
+    : [];
+
+  const tasks = Array.isArray(raw.tasks)
+    ? raw.tasks.filter(t => t && typeof t.title === 'string' && t.title.trim()).map(t => ({
+        id: typeof t.id === 'string' && t.id ? t.id : uid(),
+        title: t.title.trim().slice(0, 150),
+        notes: typeof t.notes === 'string' ? t.notes.slice(0, 2000) : '',
+        stage: STAGES.includes(t.stage) ? t.stage : (t.done ? 'completed' : 'today'),
+        date: typeof t.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(t.date) ? t.date : '',
+        priority: ['low', 'medium', 'high'].includes(t.priority) ? t.priority : 'medium',
+        category: catIds.has(t.category) ? t.category : '',
+        subtasks: Array.isArray(t.subtasks)
+          ? t.subtasks.filter(s => s && typeof s.text === 'string' && s.text.trim()).map(s => ({
+              id: typeof s.id === 'string' && s.id ? s.id : uid(),
+              text: s.text.trim().slice(0, 120),
+              done: Boolean(s.done)
+            }))
+          : [],
+        created: Number.isFinite(t.created) ? t.created : Date.now()
+      }))
+    : [];
+
+  const places = Array.isArray(raw.places)
+    ? raw.places.filter(p => p && typeof p.name === 'string' && p.name.trim()).map(p => {
+        const geo = lookupGeo(p.name) || lookupGeo(p.region);
+        const lat = Number.isFinite(Number(p.lat)) ? Number(p.lat) : (geo ? geo.lat : 20);
+        const lng = Number.isFinite(Number(p.lng)) ? Number(p.lng) : (geo ? geo.lng : 0);
+        return {
+          id: typeof p.id === 'string' && p.id ? p.id : uid(),
+          name: p.name.trim().slice(0, 120),
+          region: typeof p.region === 'string' ? p.region.trim().slice(0, 80) : '',
+          lat: Math.max(-85, Math.min(85, lat)),
+          lng: Math.max(-180, Math.min(180, lng)),
+          status: PLACE_CYCLE.includes(p.status) ? p.status : (p.visited ? 'visited' : 'wishlist'),
+          season: typeof p.season === 'string' ? p.season.trim().slice(0, 40) : '',
+          budget: typeof p.budget === 'string' ? p.budget.trim().slice(0, 40) : '',
+          notes: typeof p.notes === 'string' ? p.notes.slice(0, 2000) : '',
+          created: Number.isFinite(p.created) ? p.created : Date.now()
+        };
+      })
+    : [];
+
+  return {
+    theme: raw.theme === 'dark' ? 'dark' : 'light',
+    loggedMinutes: Number.isFinite(raw.loggedMinutes) ? raw.loggedMinutes : 0,
+    categories,
+    tasks,
+    places
+  };
+}
+
+function load() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) state = validateState(JSON.parse(raw));
+  } catch (e) {}
+}
+
+function save() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+function notify(msg) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.hidden = false;
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => { el.hidden = true; }, 2800);
+}
+
+function syncTheme() {
+  document.documentElement.dataset.theme = state.theme;
+  document.querySelector('meta[name="theme-color"]').content = state.theme === 'dark' ? '#121316' : '#f5f3ef';
+  $('btn-theme').innerHTML = icon(state.theme === 'dark' ? 'sun' : 'moon');
+}
+
+function formatShortDate(iso) {
+  if (!iso) return '';
+  if (iso === todayISO()) return 'Today';
+  if (iso === addDaysISO(1)) return 'Tomorrow';
+  return new Date(iso + 'T00:00:00').toLocaleDateString([], { month: 'short', day: 'numeric' });
+}
+
+function renderSummary() {
+  $('live-date').textContent = new Date().toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+  const todayCnt = state.tasks.filter(t => t.stage === 'today').length;
+  const overdueCnt = state.tasks.filter(t => t.stage === 'overdue').length;
+  const longCnt = state.tasks.filter(t => t.stage === 'longtime').length;
+  const visitedCnt = state.places.filter(p => p.status === 'visited').length;
+
+  $('stat-due-today').textContent = todayCnt;
+  $('stat-overdue-count').textContent = overdueCnt;
+  $('stat-long-horizon').textContent = longCnt;
+  $('stat-places-visited').textContent = `${visitedCnt}/${state.places.length}`;
+
+  $('board-total-pill').textContent = state.tasks.filter(t => t.stage !== 'completed').length;
+  $('atlas-total-pill').textContent = state.places.length;
+  $('pomo-logged').textContent = `${state.loggedMinutes}m`;
+}
+
+function renderCategoryBar() {
+  const bar = $('category-filter-bar');
+  const frag = document.createDocumentFragment();
+
+  const allBtn = document.createElement('button');
+  allBtn.type = 'button';
+  allBtn.className = 'tag-pill' + (selectedCategoryFilter === 'all' ? ' active' : '');
+  allBtn.textContent = 'All Tags';
+  allBtn.onclick = () => { selectedCategoryFilter = 'all'; renderBoard(); renderCategoryBar(); };
+  frag.appendChild(allBtn);
+
+  state.categories.forEach(cat => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'tag-pill' + (selectedCategoryFilter === cat.id ? ' active' : '');
+    btn.innerHTML = `<span class="tag-dot" style="--c:${cat.color}"></span>`;
+    btn.appendChild(document.createTextNode(cat.name));
+    btn.onclick = () => { selectedCategoryFilter = cat.id; renderBoard(); renderCategoryBar(); };
+    frag.appendChild(btn);
+  });
+
+  bar.replaceChildren(frag);
+}
+
+function renderBoard() {
+  const q = $('global-search').value.trim().toLowerCase();
+  const prioFilter = $('board-prio-filter').value;
+  const catMap = new Map(state.categories.map(c => [c.id, c]));
+  const prioOrder = { high: 0, medium: 1, low: 2 };
+
+  STAGES.forEach(stage => {
+    const colEl = $('cards-' + stage);
+    const items = state.tasks
+      .filter(t => {
+        if (t.stage !== stage) return false;
+        if (selectedCategoryFilter !== 'all' && t.category !== selectedCategoryFilter) return false;
+        if (prioFilter !== 'all' && t.priority !== prioFilter) return false;
+        if (!q) return true;
+        const subStr = t.subtasks.map(s => s.text).join(' ');
+        const catStr = catMap.get(t.category)?.name || '';
+        return `${t.title} ${t.notes} ${subStr} ${catStr}`.toLowerCase().includes(q);
+      })
+      .sort((a, b) => prioOrder[a.priority] - prioOrder[b.priority] || b.created - a.created);
+
+    $('count-col-' + stage).textContent = items.length;
+    if (stage === 'completed') $('btn-purge-done').hidden = items.length === 0;
+
+    const frag = document.createDocumentFragment();
+    if (!items.length) {
+      const empty = document.createElement('div');
+      empty.className = 'col-empty';
+      empty.textContent = `Drop tasks into ${STAGE_LABELS[stage]}`;
+      frag.appendChild(empty);
+    } else {
+      items.forEach(task => {
+        const card = document.createElement('article');
+        card.className = 'task-card' + (task.stage === 'completed' ? ' is-done' : '') + (task.stage === 'overdue' ? ' is-overdue' : '');
+        card.draggable = true;
+        card.ondragstart = () => { draggedTaskId = task.id; };
+        card.ondragend = () => { draggedTaskId = null; };
+
+        const top = document.createElement('div');
+        top.className = 'task-card-top';
+
+        const check = document.createElement('input');
+        check.type = 'checkbox';
+        check.className = 'custom-check';
+        check.checked = task.stage === 'completed';
+        check.setAttribute('aria-label', `Toggle completion for ${task.title}`);
+        check.onchange = () => {
+          task.stage = check.checked ? 'completed' : 'today';
+          save();
+          renderAll();
+          notify(check.checked ? 'Moved to Completed.' : 'Restored to Today.');
+        };
+
+        const title = document.createElement('h3');
+        title.className = 'task-card-title';
+        title.textContent = task.title;
+
+        const btns = document.createElement('div');
+        btns.className = 'card-menu-btns';
+
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.className = 'mini-icon-btn';
+        editBtn.title = 'Edit task';
+        editBtn.innerHTML = icon('edit');
+        editBtn.onclick = () => openTaskModal(task);
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'mini-icon-btn danger';
+        delBtn.title = 'Delete task';
+        delBtn.innerHTML = icon('trash');
+        delBtn.onclick = () => {
+          state.tasks = state.tasks.filter(x => x.id !== task.id);
+          save();
+          renderAll();
+          notify('Task deleted.');
+        };
+
+        btns.append(editBtn, delBtn);
+        top.append(check, title, btns);
+        card.appendChild(top);
+
+        if (task.notes) {
+          const notes = document.createElement('p');
+          notes.className = 'task-card-notes';
+          notes.textContent = task.notes;
+          card.appendChild(notes);
+        }
+
+        if (task.subtasks && task.subtasks.length) {
+          const doneCount = task.subtasks.filter(s => s.done).length;
+          const pct = Math.round((doneCount / task.subtasks.length) * 100);
+          const drawer = document.createElement('div');
+          drawer.className = 'subtask-drawer';
+          drawer.innerHTML = `
+            <div class="sub-prog-row"><span>Steps</span><span>${doneCount}/${task.subtasks.length}</span></div>
+            <div class="sub-track"><div class="sub-fill" style="width:${pct}%"></div></div>
+          `;
+          task.subtasks.forEach(sub => {
+            const row = document.createElement('label');
+            row.className = 'sub-item' + (sub.done ? ' checked' : '');
+            const scb = document.createElement('input');
+            scb.type = 'checkbox';
+            scb.checked = sub.done;
+            scb.onchange = () => {
+              sub.done = scb.checked;
+              if (task.subtasks.every(s => s.done)) task.stage = 'completed';
+              save();
+              renderAll();
+            };
+            const span = document.createElement('span');
+            span.textContent = sub.text;
+            row.append(scb, span);
+            drawer.appendChild(row);
+          });
+          card.appendChild(drawer);
+        }
+
+        const badges = document.createElement('div');
+        badges.className = 'card-badges';
+
+        const prio = document.createElement('span');
+        prio.className = `badge prio-${task.priority}`;
+        prio.textContent = task.priority.toUpperCase();
+        badges.appendChild(prio);
+
+        const cat = catMap.get(task.category);
+        if (cat) {
+          const cBadge = document.createElement('span');
+          cBadge.className = 'badge badge-cat';
+          cBadge.innerHTML = `<span class="tag-dot" style="--c:${cat.color};width:6px;height:6px"></span>`;
+          cBadge.appendChild(document.createTextNode(cat.name));
+          badges.appendChild(cBadge);
+        }
+
+        if (task.date) {
+          const isOverdue = task.stage !== 'completed' && (task.stage === 'overdue' || task.date < todayISO());
+          const dBadge = document.createElement('span');
+          dBadge.className = 'badge badge-date' + (isOverdue ? ' overdue' : '');
+          dBadge.innerHTML = `${icon('cal')} ${formatShortDate(task.date)}`;
+          badges.appendChild(dBadge);
+        }
+
+        card.appendChild(badges);
+
+        const mover = document.createElement('div');
+        mover.className = 'stage-mover';
+        mover.innerHTML = '<span>Move:</span>';
+        const pills = document.createElement('div');
+        pills.className = 'move-pills';
+        STAGES.filter(s => s !== stage).forEach(targetStage => {
+          const mp = document.createElement('button');
+          mp.type = 'button';
+          mp.className = 'move-pill';
+          mp.textContent = STAGE_LABELS[targetStage];
+          mp.onclick = () => {
+            task.stage = targetStage;
+            save();
+            renderAll();
+            notify(`Moved to ${STAGE_LABELS[targetStage]}.`);
+          };
+          pills.appendChild(mp);
+        });
+        mover.appendChild(pills);
+        card.appendChild(mover);
+
+        frag.appendChild(card);
+      });
+    }
+    colEl.replaceChildren(frag);
+  });
+}
+
+function getFilteredPlaces() {
+  const q = $('global-search').value.trim().toLowerCase();
+  return state.places
+    .filter(p => {
+      if (atlasStatusFilter !== 'all' && p.status !== atlasStatusFilter) return false;
+      if (!q) return true;
+      return `${p.name} ${p.region} ${p.season} ${p.budget} ${p.notes}`.toLowerCase().includes(q);
+    })
+    .sort((a, b) => b.created - a.created);
+}
+
+function renderWorldMap(places) {
+  const pinsLayer = $('map-pins-layer');
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const frag = document.createDocumentFragment();
+
+  const statusColor = {
+    visited: 'var(--emerald)',
+    planning: 'var(--amber)',
+    wishlist: 'var(--accent)'
+  };
+
+  places.forEach(place => {
+    const { x, y } = latLngToSvg(place.lat, place.lng);
+    const isSelected = selectedPinId === place.id;
+    const color = statusColor[place.status] || 'var(--accent)';
+
+    const g = document.createElementNS(svgNS, 'g');
+    g.setAttribute('class', 'map-pin-group' + (isSelected ? ' selected' : ''));
+    g.setAttribute('transform', `translate(${x}, ${y})`);
+    g.setAttribute('role', 'button');
+    g.setAttribute('tabindex', '0');
+    g.setAttribute('aria-label', `${place.name} (${PLACE_LABELS[place.status]})`);
+
+    const pulse = document.createElementNS(svgNS, 'circle');
+    pulse.setAttribute('class', 'pin-pulse');
+    pulse.setAttribute('r', isSelected ? '14' : '9');
+    pulse.setAttribute('fill', color);
+    pulse.setAttribute('opacity', isSelected ? '0.35' : '0.2');
+
+    const core = document.createElementNS(svgNS, 'circle');
+    core.setAttribute('class', 'pin-core');
+    core.setAttribute('r', isSelected ? '7.5' : '5.5');
+    core.setAttribute('fill', color);
+    core.setAttribute('stroke', 'var(--surface)');
+    core.setAttribute('stroke-width', '2');
+
+    const title = document.createElementNS(svgNS, 'title');
+    title.textContent = `${place.name}${place.region ? ' — ' + place.region : ''} (${PLACE_LABELS[place.status]})`;
+
+    g.append(pulse, core, title);
+
+    const selectPin = e => {
+      e.stopPropagation();
+      selectedPinId = selectedPinId === place.id ? null : place.id;
+      renderAtlas();
+    };
+    g.onclick = selectPin;
+    g.onkeydown = e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectPin(e);
+      }
+    };
+
+    frag.appendChild(g);
+  });
+
+  pinsLayer.replaceChildren(frag);
+
+  const inspector = $('map-inspector');
+  const clearBtn = $('btn-clear-pin-selection');
+  const selectedPlace = places.find(p => p.id === selectedPinId);
+
+  if (selectedPlace) {
+    inspector.hidden = false;
+    clearBtn.hidden = false;
+    $('inspector-name').textContent = `${selectedPlace.name} · ${PLACE_LABELS[selectedPlace.status]}`;
+    $('inspector-meta').textContent = `${selectedPlace.region || 'Pinned Coordinate'} (${Number(selectedPlace.lat).toFixed(2)}°, ${Number(selectedPlace.lng).toFixed(2)}°)`;
+    $('inspector-edit').onclick = () => openPlaceModal(selectedPlace);
+    $('inspector-close').onclick = () => {
+      selectedPinId = null;
+      renderAtlas();
+    };
+  } else {
+    inspector.hidden = true;
+    clearBtn.hidden = true;
+    selectedPinId = null;
+  }
+}
+
+function renderAtlas() {
+  const list = getFilteredPlaces();
+  renderWorldMap(list);
+
+  const displayList = selectedPinId ? list.filter(p => p.id === selectedPinId) : list;
+  const grid = $('atlas-grid');
+  const frag = document.createDocumentFragment();
+
+  if (!displayList.length) {
+    const empty = document.createElement('div');
+    empty.className = 'bento-card';
+    empty.style.gridColumn = '1 / -1';
+    empty.style.textAlign = 'center';
+    empty.style.padding = '48px 20px';
+    empty.innerHTML = `
+      <div>
+        <h3 style="margin:0 0 6px;font-size:18px">No destinations found</h3>
+        <p style="margin:0 0 16px;color:var(--ink-muted)">Click anywhere on the world map above or add a destination to place a pin.</p>
+        <button type="button" class="btn-accent" id="atlas-empty-add">${icon('plus')} Add Destination</button>
+      </div>
+    `;
+    frag.appendChild(empty);
+    grid.replaceChildren(frag);
+    $('atlas-empty-add').onclick = () => openPlaceModal();
+    return;
+  }
+
+  displayList.forEach(place => {
+    const card = document.createElement('article');
+    card.className = 'atlas-card' + (selectedPinId === place.id ? ' highlighted' : '');
+
+    const banner = document.createElement('div');
+    banner.className = 'atlas-banner';
+
+    const left = document.createElement('div');
+    const reg = document.createElement('div');
+    reg.className = 'atlas-region';
+    reg.innerHTML = `${icon('pin')} `;
+    reg.appendChild(document.createTextNode(place.region || 'Global Horizon'));
+    const h3 = document.createElement('h3');
+    h3.textContent = place.name;
+    const coords = document.createElement('div');
+    coords.className = 'atlas-coords';
+    coords.textContent = `${Number(place.lat).toFixed(2)}° ${place.lat >= 0 ? 'N' : 'S'}, ${Math.abs(Number(place.lng)).toFixed(2)}° ${place.lng >= 0 ? 'E' : 'W'}`;
+    left.append(reg, h3, coords);
+
+    const actions = document.createElement('div');
+    actions.className = 'card-menu-btns';
+    actions.style.opacity = '1';
+
+    const focusPinBtn = document.createElement('button');
+    focusPinBtn.type = 'button';
+    focusPinBtn.className = 'mini-icon-btn';
+    focusPinBtn.title = 'Focus pin on map';
+    focusPinBtn.innerHTML = icon('globe');
+    focusPinBtn.onclick = () => {
+      selectedPinId = selectedPinId === place.id ? null : place.id;
+      renderAtlas();
+      $('world-map-stage').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    };
+
+    const editBtn = document.createElement('button');
+    editBtn.type = 'button';
+    editBtn.className = 'mini-icon-btn';
+    editBtn.title = 'Edit destination';
+    editBtn.innerHTML = icon('edit');
+    editBtn.onclick = () => openPlaceModal(place);
+
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'mini-icon-btn danger';
+    delBtn.title = 'Remove destination';
+    delBtn.innerHTML = icon('trash');
+    delBtn.onclick = () => {
+      state.places = state.places.filter(x => x.id !== place.id);
+      if (selectedPinId === place.id) selectedPinId = null;
+      save();
+      renderAll();
+      notify('Destination removed.');
+    };
+
+    actions.append(focusPinBtn, editBtn, delBtn);
+    banner.append(left, actions);
+
+    const body = document.createElement('div');
+    body.className = 'atlas-body';
+
+    const metaGrid = document.createElement('div');
+    metaGrid.className = 'atlas-meta-grid';
+    metaGrid.innerHTML = `
+      <div class="meta-tile"><span>Season / Window</span><strong>${place.season || 'Flexible'}</strong></div>
+      <div class="meta-tile"><span>Budget / Style</span><strong>${place.budget || 'Open'}</strong></div>
+    `;
+    body.appendChild(metaGrid);
+
+    if (place.notes) {
+      const notes = document.createElement('p');
+      notes.className = 'atlas-notes';
+      notes.textContent = place.notes;
+      body.appendChild(notes);
+    }
+
+    const foot = document.createElement('div');
+    foot.className = 'atlas-foot';
+
+    const cycleBtn = document.createElement('button');
+    cycleBtn.type = 'button';
+    cycleBtn.className = `status-cycle status-${place.status}`;
+    cycleBtn.textContent = `● ${PLACE_LABELS[place.status]}`;
+    cycleBtn.title = 'Click to cycle journey status';
+    cycleBtn.onclick = () => {
+      const nextIdx = (PLACE_CYCLE.indexOf(place.status) + 1) % PLACE_CYCLE.length;
+      place.status = PLACE_CYCLE[nextIdx];
+      save();
+      renderAll();
+      notify(`${place.name} → ${PLACE_LABELS[place.status]}`);
+    };
+
+    const hint = document.createElement('span');
+    hint.style.fontSize = '11px';
+    hint.style.color = 'var(--ink-muted)';
+    hint.textContent = 'Click pill to update';
+
+    foot.append(cycleBtn, hint);
+    card.append(banner, body, foot);
+    frag.appendChild(card);
+  });
+
+  grid.replaceChildren(frag);
+}
+
+function renderAll() {
+  renderSummary();
+  if (workspaceMode === 'board') {
+    renderCategoryBar();
+    renderBoard();
+  } else {
+    renderAtlas();
+  }
+}
+
+function setMode(mode) {
+  workspaceMode = mode;
+  $('tab-board').classList.toggle('active', mode === 'board');
+  $('tab-atlas').classList.toggle('active', mode === 'atlas');
+  $('section-board').hidden = mode !== 'board';
+  $('section-atlas').hidden = mode !== 'atlas';
+  $('primary-create-text').textContent = mode === 'board' ? 'New Task' : 'Add Place';
+
+  if (mode === 'board') {
+    $('greeting-eyebrow').textContent = 'Editorial Workspace';
+    $('greeting-title').textContent = 'Shape your horizons.';
+    $('greeting-copy').textContent = 'Drag tasks across time stages, run deep-work intervals, and pin destinations on your world atlas.';
+  } else {
+    $('greeting-eyebrow').textContent = 'Places & World Atlas';
+    $('greeting-title').textContent = 'Curate your world map.';
+    $('greeting-copy').textContent = 'Click the world map to drop pins, inspect coordinates, and track visited vs wishlist journeys.';
+  }
+  renderAll();
+}
+
+function openTaskModal(task = null) {
+  editingTaskId = task ? task.id : null;
+  $('form-task').reset();
+  $('modal-task-heading').textContent = task ? 'Edit Task' : 'Create Task';
+
+  const catSelect = $('t-category');
+  catSelect.replaceChildren(new Option('No Tag', ''));
+  state.categories.forEach(c => catSelect.add(new Option(c.name, c.id)));
+
+  $('t-title').value = task ? task.title : '';
+  $('t-stage').value = task ? task.stage : 'today';
+  $('t-date').value = task ? task.date : '';
+  $('t-priority').value = task ? task.priority : 'medium';
+  $('t-category').value = task ? task.category : (selectedCategoryFilter !== 'all' ? selectedCategoryFilter : '');
+  $('t-notes').value = task ? task.notes : '';
+  $('t-subtasks').value = task && task.subtasks ? task.subtasks.map(s => s.text).join('\n') : '';
+
+  $('modal-task').showModal();
+  $('t-title').focus();
+}
+
+$('form-task').onsubmit = e => {
+  e.preventDefault();
+  const title = $('t-title').value.trim();
+  if (!title) return;
+
+  const existing = state.tasks.find(t => t.id === editingTaskId);
+  const prevSubs = new Map((existing?.subtasks || []).map(s => [s.text, s.done]));
+  const subtasks = $('t-subtasks').value
+    .split('\n')
+    .map(l => l.trim())
+    .filter(Boolean)
+    .map(text => ({ id: uid(), text: text.slice(0, 120), done: prevSubs.get(text) || false }));
+
+  const item = {
+    id: existing ? existing.id : uid(),
+    title,
+    stage: $('t-stage').value,
+    date: $('t-date').value,
+    priority: $('t-priority').value,
+    category: $('t-category').value,
+    notes: $('t-notes').value.trim(),
+    subtasks,
+    created: existing ? existing.created : Date.now()
+  };
+
+  if (existing) Object.assign(existing, item);
+  else state.tasks.unshift(item);
+
+  $('modal-task').close();
+  if (workspaceMode !== 'board') setMode('board');
+  save();
+  renderAll();
+  notify(existing ? 'Task updated.' : 'Task added to board.');
+};
+
+function openPlaceModal(place = null, presetCoords = null) {
+  editingPlaceId = place ? place.id : null;
+  $('form-place').reset();
+  $('modal-place-heading').textContent = place ? 'Edit Destination' : 'Add Destination';
+
+  $('pl-name').value = place ? place.name : '';
+  $('pl-region').value = place ? place.region : '';
+  $('pl-status').value = place ? place.status : 'wishlist';
+  $('pl-lat').value = place ? place.lat : (presetCoords ? presetCoords.lat : '');
+  $('pl-lng').value = place ? place.lng : (presetCoords ? presetCoords.lng : '');
+  $('pl-season').value = place ? place.season : '';
+  $('pl-budget').value = place ? place.budget : '';
+  $('pl-notes').value = place ? place.notes : '';
+
+  $('modal-place').showModal();
+  $('pl-name').focus();
+}
+
+$('btn-geocode-lookup').onclick = () => {
+  const query = $('pl-name').value.trim() || $('pl-region').value.trim();
+  const match = lookupGeo(query);
+  if (match) {
+    $('pl-lat').value = match.lat;
+    $('pl-lng').value = match.lng;
+    if (!$('pl-region').value.trim() && match.region) {
+      $('pl-region').value = match.region;
+    }
+    notify(`Coordinates set (${match.lat}°, ${match.lng}°).`);
+  } else {
+    notify('City not in built-in directory — enter Lat/Lng or click the map.');
+  }
+};
+
+$('form-place').onsubmit = e => {
+  e.preventDefault();
+  const name = $('pl-name').value.trim();
+  if (!name) return;
+
+  const geoFallback = lookupGeo(name) || lookupGeo($('pl-region').value.trim());
+  const rawLat = $('pl-lat').value.trim();
+  const rawLng = $('pl-lng').value.trim();
+  const lat = rawLat !== '' ? Number(rawLat) : (geoFallback ? geoFallback.lat : 20);
+  const lng = rawLng !== '' ? Number(rawLng) : (geoFallback ? geoFallback.lng : 0);
+
+  const existing = state.places.find(p => p.id === editingPlaceId);
+  const item = {
+    id: existing ? existing.id : uid(),
+    name,
+    region: $('pl-region').value.trim() || (geoFallback ? geoFallback.region : ''),
+    status: $('pl-status').value,
+    lat: Math.max(-85, Math.min(85, Number.isFinite(lat) ? lat : 20)),
+    lng: Math.max(-180, Math.min(180, Number.isFinite(lng) ? lng : 0)),
+    season: $('pl-season').value.trim(),
+    budget: $('pl-budget').value.trim(),
+    notes: $('pl-notes').value.trim(),
+    created: existing ? existing.created : Date.now()
+  };
+
+  if (existing) Object.assign(existing, item);
+  else state.places.unshift(item);
+
+  selectedPinId = item.id;
+  $('modal-place').close();
+  if (workspaceMode !== 'atlas') setMode('atlas');
+  save();
+  renderAll();
+  notify(existing ? 'Destination updated.' : 'Destination pinned on World Atlas.');
+};
+
+$('world-svg').onclick = e => {
+  if (e.target.closest('.map-pin-group')) return;
+  const svg = $('world-svg');
+  const rect = svg.getBoundingClientRect();
+  const scaleX = 1000 / rect.width;
+  const scaleY = 500 / rect.height;
+  const svgX = (e.clientX - rect.left) * scaleX;
+  const svgY = (e.clientY - rect.top) * scaleY;
+  const coords = svgToLatLng(svgX, svgY);
+  openPlaceModal(null, coords);
+};
+
+$('btn-clear-pin-selection').onclick = () => {
+  selectedPinId = null;
+  renderAtlas();
+};
+
+function renderTagsModal() {
+  const list = $('tags-modal-list');
+  const frag = document.createDocumentFragment();
+  state.categories.forEach(cat => {
+    const row = document.createElement('div');
+    row.className = 'cat-row-modal';
+    row.innerHTML = `<span class="tag-dot" style="--c:${cat.color}"></span><span></span>`;
+    row.children[1].textContent = cat.name;
+
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'mini-icon-btn danger';
+    del.innerHTML = icon('trash');
+    del.onclick = () => {
+      state.categories = state.categories.filter(c => c.id !== cat.id);
+      state.tasks.forEach(t => { if (t.category === cat.id) t.category = ''; });
+      if (selectedCategoryFilter === cat.id) selectedCategoryFilter = 'all';
+      save();
+      renderAll();
+      renderTagsModal();
+    };
+    row.appendChild(del);
+    frag.appendChild(row);
+  });
+  list.replaceChildren(frag);
+
+  const swatches = $('tag-swatch-row');
+  const sFrag = document.createDocumentFragment();
+  TAG_COLORS.forEach(col => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'swatch' + (col === selectedTagColor ? ' active' : '');
+    btn.style.background = col;
+    btn.onclick = () => {
+      selectedTagColor = col;
+      renderTagsModal();
+    };
+    sFrag.appendChild(btn);
+  });
+  swatches.replaceChildren(sFrag);
+}
+
+$('btn-manage-tags').onclick = () => {
+  renderTagsModal();
+  $('modal-tags').showModal();
+};
+
+$('form-tag').onsubmit = e => {
+  e.preventDefault();
+  const name = $('tag-name-input').value.trim();
+  if (!name) return;
+  if (state.categories.some(c => c.name.toLowerCase() === name.toLowerCase())) {
+    notify('Tag already exists.');
+    return;
+  }
+  state.categories.push({ id: uid(), name, color: selectedTagColor });
+  $('tag-name-input').value = '';
+  save();
+  renderAll();
+  renderTagsModal();
+  notify('Tag added.');
+};
+
+document.querySelectorAll('.horizon-col').forEach(col => {
+  col.ondragover = e => {
+    e.preventDefault();
+    col.classList.add('drag-over');
+  };
+  col.ondragleave = () => col.classList.remove('drag-over');
+  col.ondrop = e => {
+    e.preventDefault();
+    col.classList.remove('drag-over');
+    if (!draggedTaskId) return;
+    const task = state.tasks.find(t => t.id === draggedTaskId);
+    const targetStage = col.dataset.stage;
+    if (task && task.stage !== targetStage) {
+      task.stage = targetStage;
+      save();
+      renderAll();
+      notify(`Moved to ${STAGE_LABELS[targetStage]}.`);
+    }
+  };
+});
+
+document.querySelectorAll('[data-qstage]').forEach(btn => {
+  btn.onclick = () => {
+    quickStage = btn.dataset.qstage;
+    document.querySelectorAll('[data-qstage]').forEach(b => b.classList.toggle('active', b === btn));
+  };
+});
+
+$('quick-capture-form').onsubmit = e => {
+  e.preventDefault();
+  const title = $('quick-title').value.trim();
+  if (!title) return;
+  state.tasks.unshift({
+    id: uid(),
+    title,
+    notes: '',
+    stage: quickStage,
+    date: quickStage === 'today' ? todayISO() : (quickStage === 'overdue' ? addDaysISO(-1) : ''),
+    priority: $('quick-prio').value,
+    category: selectedCategoryFilter !== 'all' ? selectedCategoryFilter : '',
+    subtasks: [],
+    created: Date.now()
+  });
+  $('quick-title').value = '';
+  if (workspaceMode !== 'board') setMode('board');
+  save();
+  renderAll();
+  notify(`Added to ${STAGE_LABELS[quickStage]}.`);
+};
+
+function updatePomoDisplay() {
+  const m = String(Math.floor(pomoRemainingSecs / 60)).padStart(2, '0');
+  const s = String(pomoRemainingSecs % 60).padStart(2, '0');
+  $('pomo-clock').textContent = `${m}:${s}`;
+  $('pomo-bar').style.width = `${(pomoRemainingSecs / pomoTotalSecs) * 100}%`;
+  $('pomo-toggle').innerHTML = pomoTimer ? `${icon('pause')} Pause` : `${icon('play')} Start`;
+}
+
+document.querySelectorAll('.pomo-mode').forEach(btn => {
+  btn.onclick = () => {
+    clearInterval(pomoTimer);
+    pomoTimer = null;
+    const mins = Number(btn.dataset.mins);
+    pomoTotalSecs = mins * 60;
+    pomoRemainingSecs = pomoTotalSecs;
+    document.querySelectorAll('.pomo-mode').forEach(b => b.classList.toggle('active', b === btn));
+    $('pomo-status').innerHTML = `Ready · <span id="pomo-logged">${state.loggedMinutes}m</span> logged`;
+    updatePomoDisplay();
+  };
+});
+
+$('pomo-toggle').onclick = () => {
+  if (pomoTimer) {
+    clearInterval(pomoTimer);
+    pomoTimer = null;
+    $('pomo-status').innerHTML = `Paused · <span id="pomo-logged">${state.loggedMinutes}m</span> logged`;
+    updatePomoDisplay();
+    return;
+  }
+  $('pomo-status').innerHTML = `In session · <span id="pomo-logged">${state.loggedMinutes}m</span> logged`;
+  pomoTimer = setInterval(() => {
+    pomoRemainingSecs--;
+    if (pomoRemainingSecs <= 0) {
+      clearInterval(pomoTimer);
+      pomoTimer = null;
+      const minsCompleted = Math.round(pomoTotalSecs / 60);
+      if (minsCompleted >= 25) {
+        state.loggedMinutes += minsCompleted;
+        save();
+        renderSummary();
+      }
+      pomoRemainingSecs = pomoTotalSecs;
+      $('pomo-status').innerHTML = `Complete! · <span id="pomo-logged">${state.loggedMinutes}m</span> logged`;
+      notify('Focus interval completed!');
+    }
+    updatePomoDisplay();
+  }, 1000);
+  updatePomoDisplay();
+};
+
+$('pomo-reset').onclick = () => {
+  clearInterval(pomoTimer);
+  pomoTimer = null;
+  pomoRemainingSecs = pomoTotalSecs;
+  $('pomo-status').innerHTML = `Ready · <span id="pomo-logged">${state.loggedMinutes}m</span> logged`;
+  updatePomoDisplay();
+};
+
+document.querySelectorAll('.switch-pill').forEach(pill => {
+  pill.onclick = () => setMode(pill.dataset.mode);
+});
+
+document.querySelectorAll('[data-astatus]').forEach(pill => {
+  pill.onclick = () => {
+    atlasStatusFilter = pill.dataset.astatus;
+    selectedPinId = null;
+    document.querySelectorAll('[data-astatus]').forEach(p => p.classList.toggle('active', p === pill));
+    renderAtlas();
+  };
+});
+
+$('btn-theme').onclick = () => {
+  state.theme = state.theme === 'light' ? 'dark' : 'light';
+  syncTheme();
+  save();
+};
+
+$('btn-primary-create').onclick = () => workspaceMode === 'board' ? openTaskModal() : openPlaceModal();
+$('btn-new-place').onclick = () => openPlaceModal();
+
+$('btn-purge-done').onclick = () => {
+  state.tasks = state.tasks.filter(t => t.stage !== 'completed');
+  save();
+  renderAll();
+  notify('Cleared completed tasks.');
+};
+
+$('btn-export-json').onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `flowcontrol-atlas-${todayISO()}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  notify('Backup exported.');
+};
+
+$('btn-import-json').onclick = () => $('file-import').click();
+$('file-import').onchange = async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    const parsed = JSON.parse(await file.text());
+    state = validateState(parsed);
+    selectedPinId = null;
+    syncTheme();
+    save();
+    renderAll();
+    notify('Workspace imported.');
+  } catch (err) {
+    notify('Invalid backup JSON file.');
+  } finally {
+    e.target.value = '';
+  }
+};
+
+$('global-search').addEventListener('input', () => {
+  if (workspaceMode === 'board') renderBoard();
+  else renderAtlas();
+});
+
+$('board-prio-filter').addEventListener('change', renderBoard);
+
+document.querySelectorAll('[data-close]').forEach(btn => {
+  btn.onclick = () => $(btn.dataset.close).close();
+});
+
+document.addEventListener('keydown', e => {
+  const inField = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName);
+  const hasDialog = Boolean(document.querySelector('dialog[open]'));
+  if (!inField && !hasDialog && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    if (e.key === '/') {
+      e.preventDefault();
+      $('global-search').focus();
+    } else if (e.key.toLowerCase() === 'n') {
+      e.preventDefault();
+      workspaceMode === 'board' ? openTaskModal() : openPlaceModal();
+    }
+  }
+});
+
+load();
+syncTheme();
+updatePomoDisplay();
+renderAll();
 </script>
 </body>
 </html>
