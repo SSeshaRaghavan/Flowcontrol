@@ -1142,10 +1142,13 @@ html[data-theme="dark"] .brand-mark{box-shadow:0 0 18px rgba(163,255,18,.2)}
 html[data-theme="dark"] .check:checked::after{border-color:var(--bg)}
 html[data-theme="dark"] .nav-pill.active{border:1px solid var(--border-strong)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+.pinned-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);padding:16px 18px;margin:0 0 22px;box-shadow:var(--shadow-sm)}
+.pinned-heading{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:14px}.pinned-heading svg{color:var(--accent)}.pinned-count{color:var(--ink-muted);font-size:12px;font-weight:500;margin-left:auto}.pinned-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:8px}.pinned-entry{display:flex;align-items:center;gap:8px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-md);padding:9px 10px;min-width:0}.pinned-open{min-width:0;flex:1;text-align:left;padding:2px 0;overflow-wrap:anywhere}.pinned-open strong,.pinned-open small{display:block}.pinned-open small{color:var(--ink-muted);font-size:11px;margin-top:2px}.pin-btn[aria-pressed="true"]{color:var(--accent);background:var(--accent-soft)}.pin-btn[aria-pressed="true"] svg{fill:var(--accent-soft)}.ledger-item.is-pinned,.buy-card.is-pinned{border-color:var(--accent)}.pin-badge{color:var(--accent);background:var(--accent-soft)}.buy-card .long-check{margin-top:10px}.buy-card .long-check input,.toggle-row input,#quick-buy-longterm,#quick-pin,#quick-buy-pin{accent-color:var(--accent)}.pinned-empty{margin:0;color:var(--ink-muted);font-size:12px}.pinned-panel .act-btn{flex-shrink:0}.buy-top>div:first-child{min-width:0}.pinned-open:hover strong{color:var(--accent)}
 </style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M16 3l5 5-4 2-2 5-3 1-4-4 1-3 5-2 2-4Z"/><path d="m10 14-7 7"/></symbol>
   <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8 12 3 3 5-6"/></symbol>
   <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
@@ -1224,7 +1227,7 @@ html[data-theme="dark"] .nav-pill.active{border:1px solid var(--border-strong)}
         <button type="button" class="menu-item" id="menu-tags"><svg><use href="#i-tag"/></svg> Manage Tags</button>
         <button type="button" class="menu-item" id="menu-export"><svg><use href="#i-down"/></svg> Export Backup</button>
         <button type="button" class="menu-item" id="menu-import"><svg><use href="#i-up"/></svg> Import Backup</button>
-        <button type="button" class="menu-item danger" id="menu-clear-done" hidden><svg><use href="#i-trash"/></svg> Clear Completed</button>
+        <button type="button" class="menu-item danger" id="menu-clear-done" hidden><svg><use href="#i-trash"/></svg> Clear Unpinned Completed</button>
         <input type="file" id="file-import" accept="application/json,.json" hidden>
       </div>
     </div>
@@ -1320,7 +1323,9 @@ html[data-theme="dark"] .nav-pill.active{border:1px solid var(--border-strong)}
             </select>
           </div>
           <label class="chip"><input type="checkbox" id="quick-longterm"> Long-term</label>
+          <label class="chip"><input type="checkbox" id="quick-pin"> Pin task</label>
         </div>
+        <div class="capture-options" id="quick-buy-opts" hidden><label class="chip"><input type="checkbox" id="quick-buy-longterm"> Long-term</label><label class="chip"><input type="checkbox" id="quick-buy-pin"> Pin purchase</label></div>
         <div class="syntax-hint mono" id="syntax-hint">
           <span>Flags:</span>
           <span class="syntax-token">@today</span>
@@ -1334,6 +1339,7 @@ html[data-theme="dark"] .nav-pill.active{border:1px solid var(--border-strong)}
     </div>
   </section>
 
+  <section class="pinned-panel" aria-label="Pinned goals and tasks"><h2 class="pinned-heading"><svg><use href="#i-pin"/></svg> Pinned priorities <span class="pinned-count" id="pinned-count">0 pinned</span></h2><div class="pinned-grid" id="pinned-grid"></div></section>
   <main id="view-tasks" class="split-grid">
     <div>
       <div class="toolbar">
@@ -1342,6 +1348,7 @@ html[data-theme="dark"] .nav-pill.active{border:1px solid var(--border-strong)}
           <button type="button" class="ftab" data-tab="today">Today <span id="cnt-today">0</span></button>
           <button type="button" class="ftab" data-tab="upcoming">Upcoming <span id="cnt-upcoming">0</span></button>
           <button type="button" class="ftab" data-tab="longtime">Long Term <span id="cnt-longtime">0</span></button>
+          <button type="button" class="ftab" data-tab="pinned">Pinned <span id="cnt-pinned">0</span></button>
           <button type="button" class="ftab" data-tab="overdue">Overdue <span id="cnt-overdue">0</span></button>
           <button type="button" class="ftab" data-tab="completed">Completed <span id="cnt-completed">0</span></button>
         </div>
@@ -1374,10 +1381,12 @@ html[data-theme="dark"] .nav-pill.active{border:1px solid var(--border-strong)}
         <button type="button" class="ftab active" data-bstatus="all">All Items <span id="bcnt-all">0</span></button>
         <button type="button" class="ftab" data-bstatus="wishlist">Wishlist <span id="bcnt-wishlist">0</span></button>
         <button type="button" class="ftab" data-bstatus="saving">Saving Up <span id="bcnt-saving">0</span></button>
+        <button type="button" class="ftab" data-bstatus="longtime">Long-term <span id="bcnt-longtime">0</span></button>
+        <button type="button" class="ftab" data-bstatus="pinned">Pinned <span id="bcnt-pinned">0</span></button>
         <button type="button" class="ftab" data-bstatus="purchased">Purchased <span id="bcnt-purchased">0</span></button>
       </div>
       <div style="font-size:12.5px;color:var(--ink-muted)">
-        Wishlist Total: <strong id="buyings-wishlist-total" style="color:var(--ink)">₹0</strong>
+        Wishlist Total: <strong id="buyings-wishlist-total" style="color:var(--ink)">₹0</strong> · Long-term planned: <strong id="buyings-long-total" style="color:var(--accent)">₹0</strong>
       </div>
     </div>
     <div class="buyings-grid" id="buyings-grid"></div>
@@ -1482,6 +1491,7 @@ html[data-theme="dark"] .nav-pill.active{border:1px solid var(--border-strong)}
         <span style="display:block;font-size:11.5px;color:var(--ink-muted)">Shows in Long Term alongside its schedule stage and tag.</span>
       </div>
     </label>
+    <label class="toggle-row"><input type="checkbox" id="f-pinned"><div><strong>Pin task</strong><div class="side-sub">Keep visible in Pinned priorities until unpinned.</div></div></label>
     <div class="two-col">
       <div class="field">
         <label for="f-prio">Priority</label>
@@ -1542,6 +1552,8 @@ html[data-theme="dark"] .nav-pill.active{border:1px solid var(--border-strong)}
         <input type="text" id="b-target" maxlength="40" placeholder="e.g. Mar 2027">
       </div>
     </div>
+    <label class="toggle-row"><input type="checkbox" id="b-longterm"><div><strong>Long-term purchase</strong><div class="side-sub">Also show this item in the Long-term list.</div></div></label>
+    <label class="toggle-row"><input type="checkbox" id="b-pinned"><div><strong>Pin purchase</strong><div class="side-sub">Keep visible in Pinned priorities until unpinned.</div></div></label>
     <div class="field">
       <label for="b-notes">Notes</label>
       <textarea id="b-notes" maxlength="2000" placeholder="Model specs, down payment plan, or links..."></textarea>
@@ -1741,6 +1753,7 @@ function sanitizeState(raw) {
         previousStage: ['today','upcoming','overdue'].includes(t.previousStage) ? t.previousStage : stageForDate(t.date),
         subtasks: Array.isArray(t.subtasks) ? t.subtasks.filter(x=>x && typeof x.text==='string' && x.text.trim()).map(x=>({id:uid(),text:x.text.slice(0,120),done:!!x.done})) : [],
         longTerm: Boolean(t.longTerm || t.stage === 'longtime'),
+        pinned: t.pinned === true,
         date: typeof t.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(t.date) ? t.date : '',
         priority: ['low', 'medium', 'high'].includes(t.priority) ? t.priority : 'medium',
         category: catIds.has(t.category) ? t.category : '',
@@ -1754,6 +1767,8 @@ function sanitizeState(raw) {
         title: b.title.trim().slice(0, 140),
         price: Math.max(0, Number(b.price) || 0),
         status: BUY_CYCLE.includes(b.status) ? b.status : 'wishlist',
+        longTerm: b.longTerm === true,
+        pinned: b.pinned === true,
         category: typeof b.category === 'string' ? b.category.trim().slice(0, 50) : '',
         target: typeof b.target === 'string' ? b.target.trim().slice(0, 40) : '',
         notes: typeof b.notes === 'string' ? b.notes.slice(0, 2000) : '',
@@ -1854,11 +1869,38 @@ function matchTaskTab(t, tab) {
   if (tab === 'today') return t.stage === 'today';
   if (tab === 'upcoming') return t.stage === 'upcoming';
   if (tab === 'longtime') return t.longTerm === true;
+  if (tab === 'pinned') return t.pinned === true;
   if (tab === 'overdue') return t.stage === 'overdue';
   if (tab === 'completed') return t.stage === 'completed';
   return true;
 }
 
+function matchBuyingTab(b, tab) {
+  return tab === 'all' || (tab === 'longtime' ? b.longTerm === true : tab === 'pinned' ? b.pinned === true : b.status === tab);
+}
+function pinButton(item, kind) {
+  const btn=document.createElement('button');
+  btn.type='button';btn.className='act-btn pin-btn';btn.innerHTML=icon('pin');
+  btn.title=(item.pinned?'Unpin ':'Pin ')+item.title;
+  btn.setAttribute('aria-label',btn.title);btn.setAttribute('aria-pressed',String(!!item.pinned));
+  btn.onclick=()=>{item.pinned=!item.pinned;save(kind==='task'?'TASK_PIN':'BUYING_PIN',item.title);renderAll();notify(item.pinned?'Pinned to priorities.':'Unpinned from priorities.');};
+  return btn;
+}
+function renderPinned(){
+  const entries=[...state.tasks.filter(t=>t.pinned).map(item=>({item,kind:'task'})),...state.buyings.filter(b=>b.pinned).map(item=>({item,kind:'buying'}))].sort((a,b)=>b.item.created-a.item.created);
+  $('pinned-count').textContent=entries.length+' pinned';
+  const frag=document.createDocumentFragment();
+  if(!entries.length){const p=document.createElement('p');p.className='pinned-empty';p.textContent='Pin any task, goal or purchase to keep it in sight across your workspace.';frag.append(p);}
+  for(const {item,kind} of entries){
+    const row=document.createElement('div');row.className='pinned-entry';
+    const open=document.createElement('button');open.type='button';open.className='pinned-open';open.title='Edit '+item.title;
+    const title=document.createElement('strong');title.textContent=item.title;
+    const meta=document.createElement('small');meta.textContent=(kind==='task'?(STAGE_LABELS[item.stage]||'Task'):'Buying · '+BUY_LABELS[item.status]+' · '+formatINR(item.price))+(item.longTerm?' · Long-term':'');
+    open.append(title,meta);open.onclick=()=>{switchSection(kind==='task'?'tasks':'buyings');kind==='task'?openTaskModal(item):openBuyingModal(item);};
+    row.append(open,pinButton(item,kind));frag.append(row);
+  }
+  $('pinned-grid').replaceChildren(frag);
+}
 function renderBriefing() {
   $('briefing-date').textContent = new Date().toLocaleDateString('en-IN', { weekday: 'long', month: 'long', day: 'numeric' });
   const dueToday = state.tasks.filter(t => t.stage === 'today').length;
@@ -1902,12 +1944,12 @@ function renderSidebarTags() {
 }
 
 function renderTasks() {
-  ['all', 'today', 'upcoming', 'longtime', 'overdue', 'completed'].forEach(tab => {
+  ['all', 'today', 'upcoming', 'longtime', 'pinned', 'overdue', 'completed'].forEach(tab => {
     const el = $('cnt-' + tab);
     if (el) el.textContent = state.tasks.filter(t => matchTaskTab(t, tab)).length;
   });
 
-  const doneCount = state.tasks.filter(t => t.stage === 'completed').length;
+  const doneCount = state.tasks.filter(t => t.stage === 'completed' && !t.pinned).length;
   $('menu-clear-done').hidden = doneCount === 0;
 
   const q = $('search-input').value.trim().toLowerCase();
@@ -1924,7 +1966,7 @@ function renderTasks() {
       const catName = catMap.get(t.category)?.name || '';
       return `${t.title} ${t.notes} ${catName}`.toLowerCase().includes(q);
     })
-    .sort((a, b) => Number(a.stage === 'completed') - Number(b.stage === 'completed') || prioRank[a.priority] - prioRank[b.priority] || b.created - a.created);
+    .sort((a, b) => Number(!!b.pinned)-Number(!!a.pinned) || Number(a.stage === 'completed') - Number(b.stage === 'completed') || prioRank[a.priority] - prioRank[b.priority] || b.created - a.created);
 
   const container = $('task-list');
   const frag = document.createDocumentFragment();
@@ -1937,7 +1979,7 @@ function renderTasks() {
   } else {
     list.forEach(task => {
       const row = document.createElement('article');
-      row.className = 'ledger-item' + (task.stage === 'completed' ? ' is-done' : '') + (task.stage === 'overdue' ? ' is-overdue' : '');
+      row.className = 'ledger-item' + (task.stage === 'completed' ? ' is-done' : '') + (task.stage === 'overdue' ? ' is-overdue' : '') + (task.pinned?' is-pinned':'');
 
       const cb = document.createElement('input');
       cb.type = 'checkbox';
@@ -2039,6 +2081,7 @@ function renderTasks() {
       delBtn.title = 'Delete task';
       delBtn.innerHTML = icon('trash');
       delBtn.onclick = () => {
+        if(task.pinned && !confirm('Delete this pinned task permanently?')) return;
         state.tasks = state.tasks.filter(x => x.id !== task.id);
         save('TASK_DELETE', task.title);
         renderAll();
@@ -2046,7 +2089,7 @@ function renderTasks() {
       };
 
       body.appendChild(ltBtn);
-      actions.append(editBtn, delBtn);
+      actions.append(pinButton(task,'task'),editBtn, delBtn);
       row.append(cb, body, actions);
       row.dataset.stage=task.stage;
       row.draggable=boardMode;
@@ -2057,7 +2100,7 @@ function renderTasks() {
   container.classList.toggle('board-mode',boardMode);
   if(boardMode){
     const lanes=document.createDocumentFragment();
-    const stages=taskTab==='all'||taskTab==='longtime'?Object.keys(STAGE_LABELS):[taskTab];
+    const stages=['all','longtime','pinned'].includes(taskTab)?Object.keys(STAGE_LABELS):[taskTab];
     container.style.setProperty('--lanes',Math.min(2,stages.length));
     stages.forEach(stage=>{const lane=document.createElement('section');lane.className='activity-lane';const rows=Array.from(frag.children).filter(el=>el.dataset.stage===stage);const heading=document.createElement('h2');heading.textContent=STAGE_LABELS[stage]+' · '+rows.length;lane.append(heading,...rows);if(!rows.length){const empty=document.createElement('p');empty.className='side-sub';empty.textContent='No activities';lane.append(empty);}lane.ondragover=e=>{e.preventDefault();};lane.ondrop=e=>{e.preventDefault();const task=state.tasks.find(t=>t.id===e.dataTransfer.getData('text/plain'));if(task){if(stage==='completed'&&task.stage!=='completed')task.previousStage=task.stage;task.stage=stage;save('TASK_MOVE',task.title);renderAll();}};lanes.append(lane);});container.replaceChildren(lanes);
   }else container.replaceChildren(frag);
@@ -2066,22 +2109,23 @@ function renderTasks() {
 $('layout-toggle').onclick=()=>{boardMode=!boardMode;$('layout-toggle').textContent=boardMode?'List view':'Board view';renderTasks();};
 
 function renderBuyings() {
-  ['all', 'wishlist', 'saving', 'purchased'].forEach(st => {
+  ['all', 'wishlist', 'saving', 'longtime', 'pinned', 'purchased'].forEach(st => {
     const el = $('bcnt-' + st);
-    if (el) el.textContent = st === 'all' ? state.buyings.length : state.buyings.filter(b => b.status === st).length;
+    if (el) el.textContent = state.buyings.filter(b => matchBuyingTab(b, st)).length;
   });
 
   const wishlistTotal = state.buyings.filter(b => b.status !== 'purchased').reduce((s, b) => s + b.price, 0);
   $('buyings-wishlist-total').textContent = formatINR(wishlistTotal);
+  $('buyings-long-total').textContent=formatINR(state.buyings.filter(b=>b.longTerm&&b.status!=='purchased').reduce((s,b)=>s+b.price,0));
 
   const q = $('search-input').value.trim().toLowerCase();
   const list = state.buyings
     .filter(b => {
-      if (buyingFilter !== 'all' && b.status !== buyingFilter) return false;
+      if (!matchBuyingTab(b, buyingFilter)) return false;
       if (!q) return true;
       return `${b.title} ${b.category} ${b.target} ${b.notes}`.toLowerCase().includes(q);
     })
-    .sort((a, b) => Number(a.status === 'purchased') - Number(b.status === 'purchased') || b.created - a.created);
+    .sort((a, b) => Number(!!b.pinned)-Number(!!a.pinned) || Number(a.status === 'purchased') - Number(b.status === 'purchased') || b.created - a.created);
 
   const grid = $('buyings-grid');
   const frag = document.createDocumentFragment();
@@ -2095,7 +2139,7 @@ function renderBuyings() {
   } else {
     list.forEach(item => {
       const card = document.createElement('article');
-      card.className = 'buy-card' + (item.status === 'purchased' ? ' is-purchased' : '');
+      card.className = 'buy-card' + (item.status === 'purchased' ? ' is-purchased' : '')+(item.pinned?' is-pinned':'');
 
       const top = document.createElement('div');
       top.className = 'buy-top';
@@ -2125,13 +2169,14 @@ function renderBuyings() {
       delBtn.title = 'Delete item';
       delBtn.innerHTML = icon('trash');
       delBtn.onclick = () => {
+        if(item.pinned && !confirm('Delete this pinned purchase permanently?')) return;
         state.buyings = state.buyings.filter(x => x.id !== item.id);
         save('BUYING_DELETE', item.title);
         renderAll();
         notify('Buying item removed.');
       };
 
-      actions.append(editBtn, delBtn);
+      actions.append(pinButton(item,'buying'),editBtn, delBtn);
       top.append(info, actions);
 
       const mid = document.createElement('div');
@@ -2156,7 +2201,10 @@ function renderBuyings() {
         t.innerHTML = icon('cal'); t.append(document.createTextNode(' '+item.target));
         badges.appendChild(t);
       }
+      if(item.longTerm){const badge=document.createElement('span');badge.className='badge b-long';badge.textContent='Long-term';badges.append(badge);}
       if (badges.childNodes.length) mid.appendChild(badges);
+      const label=document.createElement('label');label.className='long-check';const check=document.createElement('input');check.type='checkbox';check.checked=!!item.longTerm;check.setAttribute('aria-label','Long-term purchase '+item.title);label.append(check,document.createTextNode('Long-term purchase'));mid.append(label);
+      check.onchange=()=>{item.longTerm=check.checked;save('BUYING_HORIZON',item.title);renderAll();notify(item.longTerm?'Added to long-term purchases.':'Removed from long-term purchases.');};
 
       const foot = document.createElement('div');
       foot.className = 'buy-foot';
@@ -2343,6 +2391,7 @@ function renderFinance() {
 function renderAll() {
   const t0 = performance.now();
   renderBriefing();
+  renderPinned();
   $('focus-logged').textContent=`${state.loggedMinutes||0}m logged`;
   if (section === 'tasks') {
     renderSidebarTags();
@@ -2401,6 +2450,7 @@ function parseTerminalSyntax(rawInput) {
 
 function switchSection(next) {
   section = next;
+  $('quick-buy-opts').hidden=next!=='buyings';
   document.querySelectorAll('.nav-pill').forEach(p => p.classList.toggle('active', p.dataset.section === next));
   $('view-tasks').hidden = next !== 'tasks';
   $('view-buyings').hidden = next !== 'buyings';
@@ -2416,7 +2466,7 @@ function switchSection(next) {
   } else if (next === 'buyings') {
     $('btn-create-label').textContent = 'New Buying';
     $('capture-prompt').textContent = 'Quick Add Planned Buying (₹)';
-    $('quick-title').placeholder = 'e.g. Helmet ₹4500 or enter amount beside...';
+    $('quick-title').placeholder = 'e.g. New laptop ₹75000 @long';
     $('quick-amount').hidden = false;
     $('quick-task-opts').hidden = true;
     $('syntax-hint').hidden = true;
@@ -2442,9 +2492,10 @@ function openTaskModal(task = null) {
   state.categories.forEach(c => catSel.add(new Option(c.name, c.id)));
 
   $('f-title').value = task ? task.title : '';
-  $('f-stage').value = task ? task.stage : (taskTab !== 'all' && taskTab !== 'longtime' ? taskTab : 'today');
+  $('f-stage').value = task ? task.stage : (['today','upcoming','overdue','completed'].includes(taskTab) ? taskTab : 'today');
   $('f-date').value = task ? task.date : '';
   $('f-longterm').checked = task ? Boolean(task.longTerm) : (taskTab === 'longtime');
+  $('f-pinned').checked=task?!!task.pinned:taskTab==='pinned';
   $('f-prio').value = task ? task.priority : 'medium';
   $('f-cat').value = task ? task.category : (tagFilter !== 'all' ? tagFilter : '');
   $('f-notes').value = task ? task.notes : '';
@@ -2466,6 +2517,7 @@ $('task-form').onsubmit = e => {
     stage: $('f-stage').value,
     date: $('f-date').value,
     longTerm: $('f-longterm').checked,
+    pinned: $('f-pinned').checked,
     previousStage: existing?.stage==='completed'?existing.previousStage:existing?.stage,
     subtasks: $('f-subtasks').value.split('\n').map(x=>x.trim().slice(0,120)).filter(Boolean).map(text=>({id:uid(),text,done:!!existing?.subtasks?.find(x=>x.text===text&&x.done)})),
     priority: $('f-prio').value,
@@ -2492,6 +2544,8 @@ function openBuyingModal(item = null) {
   $('b-title').value = item ? item.title : '';
   $('b-price').value = item ? item.price : '';
   $('b-status').value = item ? item.status : 'wishlist';
+  $('b-longterm').checked=item?!!item.longTerm:buyingFilter==='longtime';
+  $('b-pinned').checked=item?!!item.pinned:buyingFilter==='pinned';
   $('b-category').value = item ? item.category : '';
   $('b-target').value = item ? item.target : '';
   $('b-notes').value = item ? item.notes : '';
@@ -2511,6 +2565,8 @@ $('buying-form').onsubmit = e => {
     title,
     price: Math.max(0, Number($('b-price').value) || 0),
     status: $('b-status').value,
+    longTerm: $('b-longterm').checked,
+    pinned: $('b-pinned').checked,
     category: $('b-category').value.trim(),
     target: $('b-target').value.trim(),
     notes: $('b-notes').value.trim(),
@@ -2603,6 +2659,7 @@ $('quick-form').onsubmit = e => {
       notes: '',
       stage,
       longTerm: isLong,
+      pinned: $('quick-pin').checked,
       date: stage === 'today' ? todayISO() : '',
       priority: prio,
       category: cat,
@@ -2616,6 +2673,8 @@ $('quick-form').onsubmit = e => {
       title,
       price: resolvedAmount,
       status: 'wishlist',
+      longTerm: parsed.longTerm===true || $('quick-buy-longterm').checked,
+      pinned: $('quick-buy-pin').checked,
       category: '',
       target: '',
       notes: '',
@@ -2840,7 +2899,7 @@ document.querySelectorAll('.nav-pill').forEach(btn => {
 document.querySelectorAll('#task-tabs .ftab').forEach(btn => {
   btn.onclick = () => {
     taskTab = btn.dataset.tab;
-    quickLongTerm=taskTab==='longtime'; $('quick-longterm').checked=quickLongTerm;
+    quickLongTerm=taskTab==='longtime'; $('quick-longterm').checked=quickLongTerm; $('quick-pin').checked=taskTab==='pinned';
     document.querySelectorAll('#task-tabs .ftab').forEach(b => b.classList.toggle('active', b === btn));
     renderTasks();
   };
@@ -2849,6 +2908,7 @@ document.querySelectorAll('#task-tabs .ftab').forEach(btn => {
 document.querySelectorAll('#buying-tabs .ftab').forEach(btn => {
   btn.onclick = () => {
     buyingFilter = btn.dataset.bstatus;
+    $('quick-buy-longterm').checked=buyingFilter==='longtime';$('quick-buy-pin').checked=buyingFilter==='pinned';
     document.querySelectorAll('#buying-tabs .ftab').forEach(b => b.classList.toggle('active', b === btn));
     renderBuyings();
   };
@@ -2908,10 +2968,10 @@ $('btn-open-tags').onclick = () => { renderTagsModal(); $('modal-tags').showModa
 
 $('menu-clear-done').onclick = () => {
   $('more-popover').hidden = true;
-  state.tasks = state.tasks.filter(t => t.stage !== 'completed');
+  state.tasks = state.tasks.filter(t => t.stage !== 'completed' || t.pinned);
   save('PURGE_DONE', 'Cleared completed tasks');
   renderAll();
-  notify('Completed tasks cleared.');
+  notify('Unpinned completed tasks cleared.');
 };
 
 $('menu-export').onclick = () => {
